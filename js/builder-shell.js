@@ -322,34 +322,44 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
 
       if (!op.noLeaf) {
         const pivot = new THREE.Group();
-        const dir = op.swing || 1;
-        if (axis === 'x') {
-          pivot.position.set(midS - w * 0.46, midY, pos);
-          pivot.rotation.y = dir * 1.32;
-        } else {
-          pivot.position.set(pos, midY, midS - w * 0.46);
-          pivot.rotation.y = dir * 1.32 + Math.PI * 0.5;
-        }
-        const leafMat = op.walnut ? mats.walnutWood : mats.trimWhite;
         const lw = w - 0.14;
         const lh = h - 0.14;
+        const hinge = op.hinge || 'a';
+        const into = op.into !== undefined ? op.into : (op.swing || 1);
+        const alpha = op.openAngle !== undefined ? op.openAngle : 1.44; // ~82.5° neatly open against side wall
+
+        let ux, uz;
+        if (axis === 'x') {
+          const hx = hinge === 'b' ? op.b - 0.08 : op.a + 0.08;
+          pivot.position.set(hx, midY, pos);
+          ux = (hinge === 'b' ? -1 : 1) * Math.cos(alpha);
+          uz = into * Math.sin(alpha);
+        } else {
+          const hz = hinge === 'b' ? op.b - 0.08 : op.a + 0.08;
+          pivot.position.set(pos, midY, hz);
+          uz = (hinge === 'b' ? -1 : 1) * Math.cos(alpha);
+          ux = into * Math.sin(alpha);
+        }
+        pivot.rotation.y = Math.atan2(-uz, ux);
+
+        const leafMat = op.walnut ? mats.walnutWood : mats.trimWhite;
         const leaf = new THREE.Mesh(new THREE.BoxGeometry(lw, lh, 0.12), leafMat);
         leaf.position.set(lw * 0.5, 0, 0);
         leaf.castShadow = true;
         pivot.add(leaf);
         // 3D Shaker Stile & Rail Border Relief on Door Leaf
         for (const sx of [0.22, lw - 0.22]) {
-          const stile = new THREE.Mesh(new THREE.BoxGeometry(0.36, lh - 0.04, 0.16), leafMat);
+          const stile = new THREE.Mesh(new THREE.BoxGeometry(0.36, lh - 0.04, 0.15), leafMat);
           stile.position.set(sx, 0, 0);
           pivot.add(stile);
         }
         for (const sy of [-lh * 0.5 + 0.35, -0.35, lh * 0.5 - 0.3]) {
-          const rail = new THREE.Mesh(new THREE.BoxGeometry(lw - 0.08, 0.42, 0.16), leafMat);
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(lw - 0.08, 0.42, 0.15), leafMat);
           rail.position.set(lw * 0.5, sy, 0);
           pivot.add(rail);
         }
-        const handle = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.055, 0.34), mats.tricornBlack);
-        handle.position.set(w - 0.42, -0.35, 0);
+        const handle = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.055, 0.32), mats.tricornBlack);
+        handle.position.set(lw - 0.34, -0.35, 0);
         pivot.add(handle);
         group.add(pivot);
       }
@@ -446,7 +456,7 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
     group: floor1Group, floor: 1, axis: 'z', pos: -30.0, s0: 8.0, s1: 27.5,
     y0: 0, y1: HEIGHTS.parapetTop, thickness: 0.6, interiorSide: 1,
     faces: { negX: mats.resystaVert, posX: mats.wallWhite },
-    openings: [{ a: 11.2, b: 14.2, yBot: 0, yTop: 7.4, type: 'door', swing: -1 }]
+    openings: [{ a: 11.2, b: 14.2, yBot: 0, yTop: 7.4, type: 'door', hinge: 'a', into: -1 }]
   });
   addBox(floor1Group, 0.95, 0.28, 19.8, -30.0, HEIGHTS.parapetTop + 0.12, 17.7, mats.tricornBlack);
   addBox(floor1Group, 3.2, 0.4, 19.6, -28.6, 11.4, 17.7, mats.tricornBlack);
@@ -460,7 +470,7 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
     faces: { negX: mats.sidingAcier, posX: mats.wallWhite },
     openings: [
       { a: -15.5, b: -12.0, yBot: 4.5, yTop: 8.2, type: 'window', cols: 1, frosted: true },
-      { a: 3.0, b: 6.0, yBot: 0, yTop: 7.4, type: 'door', swing: 1 }
+      { a: 3.0, b: 6.0, yBot: 0, yTop: 7.4, type: 'door', hinge: 'a', into: 1 }
     ]
   });
   const northSkirt = createHipRoofGeometry(THREE, -30.8, -27.2, -19.2, 8.2, 10.8, 12.1);
@@ -604,27 +614,35 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
   lightTargets.exteriorPointLights.push(patioFireLight);
 
   // =========================================================================
-  // 4. FLOOR 1 INTERIOR PARTITIONS
+  // 4. FLOOR 1 INTERIOR PARTITIONS (Exact Hinge & Swing Directions per floor1.png!)
   // =========================================================================
   buildWall({
     group: floor1Group, floor: 1, axis: 'x', pos: 8.0, s0: -30.0, s1: -7.5, y0: 0, y1: Y1, thickness: 0.5,
-    openings: [{ a: -23.5, b: -20.5, yBot: 0, yTop: 7.4, type: 'door', swing: -1 }]
+    openings: [{ a: -23.5, b: -20.5, yBot: 0, yTop: 7.4, type: 'door', hinge: 'a', into: -1 }]
   });
   buildWall({ group: floor1Group, floor: 1, axis: 'z', pos: -7.5, s0: 8.0, s1: 27.2, y0: 0, y1: Y1, thickness: 0.5 });
   buildWall({ group: floor1Group, floor: 1, axis: 'x', pos: 15.0, s0: -7.5, s1: 6.0, y0: 0, y1: Y1, thickness: 0.45 });
   buildWall({
     group: floor1Group, floor: 1, axis: 'z', pos: 6.0, s0: 15.0, s1: 22.5, y0: 0, y1: Y1, thickness: 0.45,
-    openings: [{ a: 16.2, b: 19.4, yBot: 0, yTop: 8.0, type: 'door', swing: -1 }]
+    openings: [{ a: 16.2, b: 19.4, yBot: 0, yTop: 8.0, type: 'door', hinge: 'a', into: -1 }]
   });
 
-  // Under-Stair Storage + Solid Stairwell Half-Wall Spine (matches photo 06!)
-  buildWall({ group: floor1Group, floor: 1, axis: 'x', pos: 10.5, s0: -1.5, s1: 6.0, y0: 0, y1: Y1, thickness: 0.42 });
-  buildWall({ group: floor1Group, floor: 1, axis: 'z', pos: -1.5, s0: 10.5, s1: 15.0, y0: 0, y1: Y1, thickness: 0.42 });
+  // Under-Stair Storage + Seamless Stairwell Back Wall at Z = 11.6 (100% behind Flight 2 Z=8.37..11.33 — zero overlap!)
   buildWall({
-    group: floor1Group, floor: 1, axis: 'z', pos: 6.0, s0: 10.5, s1: 15.0, y0: 0, y1: Y1, thickness: 0.42,
-    openings: [{ a: 11.2, b: 13.8, yBot: 0, yTop: 7.4, type: 'door', swing: 1 }]
+    group: floor1Group, floor: 1, axis: 'x', pos: 11.6, s0: -6.2, s1: 6.0,
+    y0: 0, y1: HEIGHTS.f2Floor, thickness: 0.45,
+    faces: { negZ: mats.wallWhite, posZ: mats.wallWhite, top: mats.wallWhite }
   });
-  buildWall({ group: floor1Group, floor: 1, axis: 'z', pos: -7.5, s0: 3.5, s1: 8.0, y0: 0, y1: Y1, thickness: 0.45 });
+  buildWall({ group: floor1Group, floor: 1, axis: 'z', pos: -1.5, s0: 11.6, s1: 15.0, y0: 0, y1: Y1, thickness: 0.42 });
+  buildWall({
+    group: floor1Group, floor: 1, axis: 'z', pos: 6.0, s0: 11.6, s1: 15.0, y0: 0, y1: Y1, thickness: 0.42,
+    openings: [{ a: 12.0, b: 14.5, yBot: 0, yTop: 7.4, type: 'door', hinge: 'b', into: 1, openAngle: 1.25 }]
+  });
+  buildWall({
+    group: floor1Group, floor: 1, axis: 'z', pos: -6.2, s0: 4.6, s1: 11.6,
+    y0: 0, y1: HEIGHTS.f2Floor, thickness: 0.45,
+    faces: { negX: mats.wallWhite, posX: mats.wallWhite, top: mats.wallWhite }
+  });
 
   // Entry -> Dining Portal
   buildWall({
@@ -635,22 +653,22 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
   buildWall({
     group: floor1Group, floor: 1, axis: 'x', pos: 12.5, s0: 13.0, s1: 30.0, y0: 0, y1: Y1, thickness: 0.48,
     faces: { posZ: mats.diningWallpaper, negZ: mats.wallWhite },
-    openings: [{ a: 25.5, b: 28.8, yBot: 0, yTop: 8.4, type: 'arch' }]
+    openings: [{ a: 25.1, b: 27.9, yBot: 0, yTop: 8.4, type: 'arch' }]
   });
 
-  // Powder Bath + Pantry + Butler's Pantry
+  // Powder Bath + Walk-In Pantry + Butler's Pantry Hallway (exact match to floor1.png & 15-kitchen.jpg!)
   buildWall({
     group: floor1Group, floor: 1, axis: 'z', pos: 13.0, s0: 4.0, s1: 12.5, y0: 0, y1: Y1, thickness: 0.45,
-    openings: [{ a: 7.8, b: 10.6, yBot: 0, yTop: 7.8, type: 'door', swing: -1 }]
+    openings: [{ a: 9.2, b: 11.9, yBot: 0, yTop: 7.8, type: 'door', hinge: 'b', into: 1 }]
   });
   buildWall({ group: floor1Group, floor: 1, axis: 'z', pos: 19.0, s0: 4.0, s1: 12.5, y0: 0, y1: Y1, thickness: 0.42 });
   buildWall({
     group: floor1Group, floor: 1, axis: 'z', pos: 24.8, s0: 4.0, s1: 12.5, y0: 0, y1: Y1, thickness: 0.45,
-    openings: [{ a: 6.8, b: 9.6, yBot: 0, yTop: 7.8, type: 'door', swing: -1 }]
+    openings: [{ a: 6.8, b: 9.6, yBot: 0, yTop: 7.8, type: 'door', hinge: 'b', into: -1 }]
   });
   buildWall({
     group: floor1Group, floor: 1, axis: 'x', pos: 4.0, s0: 13.0, s1: 30.0, y0: 0, y1: Y1, thickness: 0.48,
-    openings: [{ a: 25.5, b: 28.8, yBot: 0, yTop: 8.4, type: 'arch' }]
+    openings: [{ a: 25.1, b: 27.9, yBot: 0, yTop: 8.4, type: 'arch' }]
   });
 
   // Ground-Floor Guest Suite
@@ -660,7 +678,7 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
   });
   buildWall({
     group: floor1Group, floor: 1, axis: 'x', pos: 1.8, s0: -30.0, s1: -11.5, y0: 0, y1: Y1, thickness: 0.45,
-    openings: [{ a: -16.2, b: -13.2, yBot: 0, yTop: 7.8, type: 'door', swing: 1 }]
+    openings: [{ a: -16.2, b: -13.2, yBot: 0, yTop: 7.8, type: 'door', hinge: 'b', into: -1 }]
   });
   buildWall({
     group: floor1Group, floor: 1, axis: 'z', pos: -17.5, s0: 1.8, s1: 8.0, y0: 0, y1: Y1, thickness: 0.42,
@@ -669,8 +687,8 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
   buildWall({
     group: floor1Group, floor: 1, axis: 'z', pos: -24.5, s0: -18.5, s1: 1.8, y0: 0, y1: Y1, thickness: 0.42,
     openings: [
-      { a: -12.5, b: -9.8, yBot: 0, yTop: 7.6, type: 'door', swing: -1 },
-      { a: -4.8, b: -2.0, yBot: 0, yTop: 7.6, type: 'door', swing: -1 }
+      { a: -12.5, b: -9.8, yBot: 0, yTop: 7.6, type: 'door', hinge: 'b', into: -1 },
+      { a: -4.8, b: -2.0, yBot: 0, yTop: 7.6, type: 'door', hinge: 'b', into: 1 }
     ]
   });
   buildWall({ group: floor1Group, floor: 1, axis: 'x', pos: -8.0, s0: -30.0, s1: -24.5, y0: 0, y1: Y1, thickness: 0.4 });
@@ -696,24 +714,24 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
     walkableMeshes.push(m);
   };
 
-  addFloor2Plate(-27.5, -11.5, -18.5, 3.0, mats.bedroomCarpet);
-  addFloor2Plate(-27.5, -14.5, 3.0, 8.5, mats.bathTile);
-  addFloor2Plate(-27.5, -14.5, 8.5, 21.5, mats.bedroomCarpet);
-  addFloor2Plate(-14.5, -11.5, 3.0, 21.5, mats.whiteOakFloor);
+  addFloor2Plate(-27.5, -11.5, -18.5, 4.0, mats.bedroomCarpet);
+  addFloor2Plate(-27.5, -14.5, 4.0, 9.0, mats.bathTile);
+  addFloor2Plate(-27.5, -14.5, 9.0, 21.5, mats.bedroomCarpet);
+  addFloor2Plate(-14.5, -11.5, 1.0, 21.5, mats.whiteOakFloor);
 
   addFloor2Plate(9.5, 27.5, -34.0, -14.5, mats.whiteOakFloor);
-  addFloor2Plate(9.5, 13.5, -14.5, 11.5, mats.whiteOakFloor);
+  addFloor2Plate(9.5, 13.5, -14.5, 11.6, mats.whiteOakFloor);
   addFloor2Plate(13.5, 27.5, -14.5, -2.5, mats.bathTile);
   addFloor2Plate(13.5, 27.5, -2.5, 5.0, mats.bedroomCarpet);
   addFloor2Plate(13.5, 27.5, 5.0, 11.5, mats.bathTile);
 
-  addFloor2Plate(-12.2, 0.6, 11.8, 25.4, mats.bedroomCarpet);
-  addFloor2Plate(0.6, 18.6, 11.8, 23.8, mats.bedroomCarpet);
+  addFloor2Plate(-12.2, 0.6, 11.6, 25.4, mats.bedroomCarpet);
+  addFloor2Plate(0.6, 18.6, 11.6, 23.8, mats.bedroomCarpet);
   addFloor2Plate(18.6, 27.5, 11.5, 21.8, mats.bathTile);
 
   addFloor2Plate(-11.5, 9.5, 1.0, 4.5, mats.whiteOakFloor);
-  addFloor2Plate(-11.5, -6.0, 4.5, 11.8, mats.whiteOakFloor);
-  addFloor2Plate(5.0, 9.5, 4.5, 11.8, mats.whiteOakFloor);
+  addFloor2Plate(-11.5, -6.0, 4.5, 11.6, mats.whiteOakFloor);
+  addFloor2Plate(5.0, 9.5, 4.5, 11.6, mats.whiteOakFloor);
 
   // Dining Room Tray Ceiling + Warm Cove
   const dCx = 23.0, dCz = 19.8;
@@ -864,57 +882,130 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
   });
 
   // =========================================================================
-  // 7. FLOOR 2 INTERIOR PARTITIONS
+  // 7. FLOOR 2 INTERIOR PARTITIONS (Exact Match to floor2.png!)
   // =========================================================================
+  // Family Room East/Bridge Wall (X = -11.5, Z = -18.5..+1.0) + Exact 45° Chamfered Entrance Wall to (-14.5, +4.0)!
   buildWall({ group: floor2Group, floor: 2, axis: 'z', pos: -11.5, s0: -18.5, s1: 1.0, y0: F2B, y1: F2T, thickness: 0.5 });
+
+  // 45° Angled Entrance Wall from (-11.5, 1.0) to (-14.5, 4.0) with Cased Doorway (exact match to floor2.png!)
+  {
+    const chamG = new THREE.Group();
+    chamG.position.set(-13.0, F2B, 2.5);
+    chamG.rotation.y = Math.PI * 0.25; // Local X runs along (-1/√2, +1/√2) from (-11.5,1.0) to (-14.5,4.0), length = 4.243'
+    const cH = F2T - F2B;
+    const dH = 7.5;
+    // Left & right 45° jamb piers + upper header
+    addBox(chamG, 0.68, cH, 0.45, -1.78, cH * 0.5, 0, mats.wallWhite);
+    addBox(chamG, 0.68, cH, 0.45, 1.78, cH * 0.5, 0, mats.wallWhite);
+    addBox(chamG, 2.9, cH - dH, 0.45, 0, dH + (cH - dH) * 0.5, 0, mats.wallWhite);
+    // Craftsman White Door Casing + Shaker Door Leaf swinging inward (-Z local) into Family Room
+    addBox(chamG, 3.28, 0.24, 0.54, 0, dH + 0.06, 0, mats.trimWhite);
+    addBox(chamG, 0.2, dH, 0.54, -1.52, dH * 0.5, 0, mats.trimWhite);
+    addBox(chamG, 0.2, dH, 0.54, 1.52, dH * 0.5, 0, mats.trimWhite);
+    const fDoorPiv = new THREE.Group();
+    fDoorPiv.position.set(1.38, dH * 0.5, 0);
+    fDoorPiv.rotation.y = Math.atan2(Math.sin(1.38), -Math.cos(1.38)); // Opens inward into Family Room!
+    const fLeaf = new THREE.Mesh(new THREE.BoxGeometry(2.74, dH - 0.14, 0.12), mats.trimWhite);
+    fLeaf.position.set(1.37, 0, 0);
+    fLeaf.castShadow = true;
+    fDoorPiv.add(fLeaf);
+    const fHandle = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.055, 0.32), mats.tricornBlack);
+    fHandle.position.set(2.4, -0.35, 0);
+    fDoorPiv.add(fHandle);
+    chamG.add(fDoorPiv);
+    floor2Group.add(chamG);
+  }
+
+  // Family Room South Wall (Z = 4.0, X = -27.5..-14.5 — solid behind Bath 2 vanity) + Reach-In Storage Closet (Z = 2.1..4.0)
+  buildWall({ group: floor2Group, floor: 2, axis: 'x', pos: 4.0, s0: -27.5, s1: -14.5, y0: F2B, y1: F2T, thickness: 0.45 });
   buildWall({
-    group: floor2Group, floor: 2, axis: 'x', pos: 3.0, s0: -27.5, s1: -11.5, y0: F2B, y1: F2T, thickness: 0.45,
-    openings: [{ a: -15.2, b: -12.0, yBot: F2B, yTop: 19.0, type: 'door', swing: -1 }]
+    group: floor2Group, floor: 2, axis: 'x', pos: 2.1, s0: -19.2, s1: -15.0, y0: F2B, y1: F2T, thickness: 0.36,
+    openings: [{ a: -18.5, b: -15.7, yBot: F2B, yTop: 18.6, type: 'door', hinge: 'a', into: -1, openAngle: 0.28 }]
   });
+  buildWall({ group: floor2Group, floor: 2, axis: 'z', pos: -19.2, s0: 2.1, s1: 4.0, y0: F2B, y1: F2T, thickness: 0.36 });
+  buildWall({ group: floor2Group, floor: 2, axis: 'z', pos: -15.0, s0: 2.1, s1: 4.0, y0: F2B, y1: F2T, thickness: 0.36 });
+
+  // Upper Hallway West Wall (X = -14.5, Z = 4.0..21.5) with Bath 2 & Bedroom 2 Doors swinging INWARD (-X)
   buildWall({
-    group: floor2Group, floor: 2, axis: 'z', pos: -14.5, s0: 3.0, s1: 21.5, y0: F2B, y1: F2T, thickness: 0.45,
+    group: floor2Group, floor: 2, axis: 'z', pos: -14.5, s0: 4.0, s1: 21.5, y0: F2B, y1: F2T, thickness: 0.45,
     openings: [
-      { a: 4.5, b: 7.2, yBot: F2B, yTop: 18.8, type: 'door', swing: -1 },
-      { a: 9.6, b: 12.6, yBot: F2B, yTop: 18.8, type: 'door', swing: -1 }
+      { a: 4.7, b: 7.4, yBot: F2B, yTop: 18.8, type: 'door', hinge: 'b', into: -1 },
+      { a: 9.6, b: 12.5, yBot: F2B, yTop: 18.8, type: 'door', hinge: 'a', into: -1 }
     ]
   });
-  buildWall({ group: floor2Group, floor: 2, axis: 'x', pos: 8.5, s0: -27.5, s1: -14.5, y0: F2B, y1: F2T, thickness: 0.42 });
+  buildWall({ group: floor2Group, floor: 2, axis: 'x', pos: 9.0, s0: -27.5, s1: -14.5, y0: F2B, y1: F2T, thickness: 0.42 });
+
+  // Stairwell & Front Bedrooms Corridor Wall at Z = 11.6 (Seamless with Floor 1 Z = 11.6 wall!)
+  // Bedroom 4 door moved past stairs to X = 6.0..9.0 and BOTH doors swing INWARD (+Z) into bedrooms!
+  buildWall({
+    group: floor2Group, floor: 2, axis: 'x', pos: 11.6, s0: -12.2, s1: 18.6, y0: F2B, y1: F2T, thickness: 0.45,
+    openings: [
+      { a: -11.4, b: -8.4, yBot: F2B, yTop: 18.8, type: 'door', hinge: 'a', into: 1 },
+      { a: 6.0, b: 9.0, yBot: F2B, yTop: 18.8, type: 'door', hinge: 'a', into: 1 }
+    ]
+  });
+  buildWall({ group: floor2Group, floor: 2, axis: 'z', pos: 0.6, s0: 11.6, s1: 23.8, y0: F2B, y1: F2T, thickness: 0.45 });
+  // Bedroom 4 Closet Alcove Wall (X = 4.8, Z = 15.2..23.8) per floor2.png!
+  buildWall({
+    group: floor2Group, floor: 2, axis: 'z', pos: 3.4, s0: 15.6, s1: 23.8, y0: F2B, y1: F2T, thickness: 0.38,
+    openings: [{ a: 17.0, b: 22.0, yBot: F2B, yTop: 18.6, type: 'door', hinge: 'b', into: 1, openAngle: 0.25 }]
+  });
+  buildWall({ group: floor2Group, floor: 2, axis: 'x', pos: 15.6, s0: 0.6, s1: 3.4, y0: F2B, y1: F2T, thickness: 0.38 });
 
   buildWall({
-    group: floor2Group, floor: 2, axis: 'x', pos: 12.0, s0: -12.2, s1: 18.6, y0: F2B, y1: F2T, thickness: 0.45,
-    openings: [
-      { a: -9.8, b: -6.8, yBot: F2B, yTop: 18.8, type: 'door', swing: 1 },
-      { a: 4.5, b: 7.5, yBot: F2B, yTop: 18.8, type: 'door', swing: 1 }
-    ]
-  });
-  buildWall({ group: floor2Group, floor: 2, axis: 'z', pos: 0.6, s0: 12.0, s1: 23.8, y0: F2B, y1: F2T, thickness: 0.45 });
-  buildWall({
     group: floor2Group, floor: 2, axis: 'z', pos: 18.6, s0: 11.5, s1: 21.8, y0: F2B, y1: F2T, thickness: 0.42,
-    openings: [{ a: 15.2, b: 18.0, yBot: F2B, yTop: 18.8, type: 'door', swing: 1 }]
+    openings: [{ a: 17.8, b: 20.6, yBot: F2B, yTop: 18.8, type: 'door', hinge: 'b', into: 1 }]
   });
   buildWall({ group: floor2Group, floor: 2, axis: 'x', pos: 11.5, s0: 18.6, s1: 27.5, y0: F2B, y1: F2T, thickness: 0.42 });
 
+  // Primary Wing Hallway & Vestibule (Exact match to floor2.png — zero colliding corner doors!)
   buildWall({ group: floor2Group, floor: 2, axis: 'z', pos: 9.5, s0: -20.0, s1: 1.0, y0: F2B, y1: F2T, thickness: 0.5 });
+
+  // 1) Primary Suite Hallway Entry Door across X = 9.5..13.5 at Z = -8.0 (swings INWARD -Z into Primary Vestibule!)
   buildWall({
-    group: floor2Group, floor: 2, axis: 'z', pos: 13.5, s0: -14.5, s1: 11.5, y0: F2B, y1: F2T, thickness: 0.45,
+    group: floor2Group, floor: 2, axis: 'x', pos: -8.0, s0: 9.5, s1: 13.5, y0: F2B, y1: F2T, thickness: 0.45,
+    openings: [{ a: 9.9, b: 12.9, yBot: F2B, yTop: 19.0, type: 'door', hinge: 'a', into: -1, walnut: true }]
+  });
+
+  // 2) X = 13.5 Wall: Primary Bath Door at Z = -11.7..-8.9 (100% clear of Z=-14.3..-12.2 Vanity AND Z=-6.8 Shower!) + Laundry Door (+5.6..+8.5)
+  buildWall({
+    group: floor2Group, floor: 2, axis: 'z', pos: 13.5, s0: -14.5, s1: 11.6, y0: F2B, y1: F2T, thickness: 0.45,
     faces: { posX: mats.bathTile, negX: mats.wallWhite },
     openings: [
-      { a: -11.5, b: -8.5, yBot: F2B, yTop: 19.0, type: 'door', swing: 1, walnut: true },
-      { a: 6.2, b: 9.2, yBot: F2B, yTop: 18.8, type: 'door', swing: 1 }
+      { a: -11.7, b: -8.9, yBot: F2B, yTop: 19.0, type: 'door', hinge: 'a', into: 1, walnut: true, openAngle: 1.35 },
+      { a: 5.6, b: 8.5, yBot: F2B, yTop: 18.8, type: 'door', hinge: 'a', into: 1 }
     ]
   });
-  // Primary Bath North Vanity Accent Wall in Ribbed Spa Tile (Z = -14.5, photo 40!)
+
+  // 3) Solid Ribbed Spa Tile Vanity Wall (Z = -14.5, X = 13.5..27.5 — NO hallway door cutting through it!)
   buildWall({
-    group: floor2Group, floor: 2, axis: 'x', pos: -14.5, s0: 9.5, s1: 27.5, y0: F2B, y1: F2T, thickness: 0.45,
-    faces: { posZ: mats.ribbedSpaTile, negZ: mats.wallWhite },
-    openings: [{ a: 10.2, b: 13.2, yBot: F2B, yTop: 19.2, type: 'door', swing: -1, walnut: true }]
+    group: floor2Group, floor: 2, axis: 'x', pos: -14.5, s0: 13.5, s1: 27.5, y0: F2B, y1: F2T, thickness: 0.45,
+    faces: { posZ: mats.ribbedSpaTile, negZ: mats.wallWhite }
   });
+
+  // 4) Enclosed Primary Bath Water Closet (WC Room at X = 22.4..27.5, Z = -5.8..-2.5 — seen in 38-upper-bath.jpg & floor2.png!)
+  buildWall({
+    group: floor2Group, floor: 2, axis: 'x', pos: -5.8, s0: 22.4, s1: 27.5, y0: F2B, y1: F2T, thickness: 0.4,
+    faces: { negZ: mats.bathTile, posZ: mats.bathTile }
+  });
+  buildWall({
+    group: floor2Group, floor: 2, axis: 'z', pos: 22.4, s0: -5.8, s1: -2.5, y0: F2B, y1: F2T, thickness: 0.4,
+    faces: { negX: mats.bathTile, posX: mats.bathTile },
+    openings: [{ a: -5.4, b: -2.9, yBot: F2B, yTop: 18.8, type: 'door', hinge: 'b', into: 1, openAngle: 0.55 }]
+  });
+
+  // 5) Primary Bath -> Walk-In Closet Wall (Z = -2.5) with WIC Door centered at X = 18.6..21.6 (Shower is on X=13.5..17.8 side!)
   buildWall({
     group: floor2Group, floor: 2, axis: 'x', pos: -2.5, s0: 13.5, s1: 27.5, y0: F2B, y1: F2T, thickness: 0.42,
     faces: { negZ: mats.bathTile, posZ: mats.wallWhite },
-    openings: [{ a: 18.5, b: 21.5, yBot: F2B, yTop: 18.8, type: 'door', swing: 1 }]
+    openings: [{ a: 18.6, b: 21.6, yBot: F2B, yTop: 18.8, type: 'door', hinge: 'b', into: 1 }]
   });
-  buildWall({ group: floor2Group, floor: 2, axis: 'x', pos: 5.0, s0: 13.5, s1: 27.5, y0: F2B, y1: F2T, thickness: 0.42 });
+
+  // 6) Walk-In Closet -> Laundry Room Wall (Z = 5.0) WITH DIRECT PASS-THROUGH DOOR at X = 18.8..21.8 (exact floor2.png!)
+  buildWall({
+    group: floor2Group, floor: 2, axis: 'x', pos: 5.0, s0: 13.5, s1: 27.5, y0: F2B, y1: F2T, thickness: 0.42,
+    openings: [{ a: 18.8, b: 21.8, yBot: F2B, yTop: 18.8, type: 'door', hinge: 'b', into: -1 }]
+  });
 
   // =========================================================================
   // 8. EXACT 3-TIER ASYMMETRIC STEPPED 4:12 HIP ROOFS (Matches photo 01!)

@@ -565,10 +565,10 @@ export function buildInterior(THREE, mats, floor1Group, floor2Group, colliders, 
   box(f1, 0.06, 0.09, 9.2, 27.58, 2.92, -14.5, mats.tricornBlack);
   box(f1, 2.22, 0.16, 9.3, 28.6, 3.08, -14.5, mats.calacattaQuartz);
 
-  box(f1, 2.1, 3.0, 9.8, 28.65, 1.5, -1.2, mats.walnutWood);
-  box(f1, 0.06, 0.09, 9.8, 27.58, 2.15, -1.2, mats.tricornBlack);
-  box(f1, 0.06, 0.09, 9.8, 27.58, 2.92, -1.2, mats.tricornBlack);
-  box(f1, 2.22, 0.16, 9.9, 28.6, 3.08, -1.2, mats.calacattaQuartz);
+  box(f1, 1.8, 3.0, 9.6, 28.8, 1.5, -1.25, mats.walnutWood);
+  box(f1, 0.06, 0.09, 9.6, 27.88, 2.15, -1.25, mats.tricornBlack);
+  box(f1, 0.06, 0.09, 9.6, 27.88, 2.92, -1.25, mats.tricornBlack);
+  box(f1, 1.9, 0.16, 9.7, 28.76, 3.08, -1.25, mats.calacattaQuartz);
 
   box(f1, 0.08, 4.2, 22.4, 29.65, 5.1, -7.8, mats.calacattaQuartz);
   const underCabLed = box(f1, 0.12, 0.05, 18.0, 28.4, 6.36, -7.8, mats.coveGlow, false, false);
@@ -593,9 +593,9 @@ export function buildInterior(THREE, mats, floor1Group, floor2Group, colliders, 
   box(f1, 2.1, 0.9, 4.0, 28.65, 6.85, -8.0, mats.walnutWood);
   box(f1, 1.45, 2.1, 6.2, 28.95, 5.45, -14.2, mats.walnutWood);
   box(f1, 1.45, 2.1, 5.6, 28.95, 5.45, -3.1, mats.walnutWood);
-  box(f1, 2.05, 2.3, 22.8, 28.68, 8.75, -7.8, mats.walnutWood);
-  box(f1, 0.14, 0.12, 18.6, 27.64, 7.56, -8.4, mats.trimWhite);
-  colliders.push({ x0: 27.2, x1: 30.0, z0: -19.5, z1: 3.8, floor: 1 });
+  box(f1, 1.82, 2.3, 22.8, 28.79, 8.75, -7.8, mats.walnutWood);
+  box(f1, 0.14, 0.12, 18.6, 27.86, 7.56, -8.4, mats.trimWhite);
+  colliders.push({ x0: 27.85, x1: 30.0, z0: -19.5, z1: 3.8, floor: 1 });
 
   // Kitchen Back Wall: Walnut Fridge/Freezer + 4-Door Smoked-Glass Display Cabinet + Wine Cooler
   box(f1, 5.6, 9.4, 2.2, 22.0, 4.7, 2.65, mats.walnutWood);
@@ -652,10 +652,25 @@ export function buildInterior(THREE, mats, floor1Group, floor2Group, colliders, 
   box(f1, 0.78, 0.16, 1.65, islX - 0.65, 3.24, islZ - 2.05, mats.darkEspressoWood);
   colliders.push({ x0: 19.6, x1: 24.1, z0: -14.6, z1: -4.1, floor: 1 });
 
-  // Butler's Pantry
-  box(f1, 1.4, 3.0, 6.8, 25.7, 1.5, 8.2, mats.walnutWood);
-  box(f1, 1.5, 0.14, 6.9, 25.75, 3.05, 8.2, mats.calacattaQuartz);
-  box(f1, 1.1, 3.0, 6.8, 25.55, 8.1, 8.2, mats.walnutWood);
+  // Butler's Pantry (Flush against X = +30.0 South Exterior Wall — exact match to floor1.png, 15-kitchen.jpg & 12-living-kitchen.jpg!)
+  // Leaves X = 24.8 .. 28.05 completely clear so the Walk-In Pantry door on X = 24.8 is 100% unobstructed!
+  box(f1, 1.65, 3.0, 7.6, 28.88, 1.5, 8.25, mats.walnutWood);
+  box(f1, 1.76, 0.16, 7.72, 28.84, 3.06, 8.25, mats.calacattaQuartz);
+  box(f1, 0.08, 3.5, 7.6, 29.66, 4.8, 8.25, mats.calacattaQuartz);
+  // Stainless Built-In Under-Counter Microwave Drawer (seen in 15-kitchen.jpg!)
+  box(f1, 0.08, 1.35, 2.15, 28.02, 2.05, 6.6, mats.stainlessSteel);
+  box(f1, 0.09, 0.85, 1.85, 27.99, 2.05, 6.6, mats.tricornBlack);
+  // Upper Walnut Cabinets + Warm Under-Cabinet Task LED Strip (seen in 12-living-kitchen.jpg!)
+  box(f1, 1.25, 3.2, 7.6, 29.08, 8.1, 8.25, mats.walnutWood);
+  const bpLed = box(f1, 0.12, 0.05, 7.2, 28.65, 6.46, 8.25, mats.coveGlow, false, false);
+  lightTargets.coves.push(bpLed);
+  cyl(f1, 0.32, 0.26, 0.48, 14, 28.85, 3.38, 10.6, mats.tricornBlack, true);
+  colliders.push({ x0: 28.0, x1: 30.0, z0: 4.3, z1: 12.2, floor: 1 });
+
+  // Walk-In Pantry Interior Shelving (inside X = 19.0..24.8, Z = 4.0..12.5 along X = 19.0 back wall!)
+  for (const sy of [1.8, 3.4, 5.0, 6.6]) {
+    box(f1, 1.35, 0.1, 7.8, 19.9, sy, 8.25, mats.trimWhite);
+  }
 
   // Breakfast Nook Calacatta Waterfall Table + 6 Curved Velvet Brass-Leg Tub Chairs + Split-Saucer Orb Pendants (photo 20!)
   const nkX = 14.5, nkZ = -11.2;
@@ -797,8 +812,8 @@ export function buildInterior(THREE, mats, floor1Group, floor2Group, colliders, 
   colliders.push({ x0: 20.8, x1: 25.2, z0: 16.0, z1: 23.6, floor: 1 });
   addInteriorLight(f1, dnX, 7.8, dnZ, 1.9, 22, 0xffe5c0);
 
-  box(f1, 1.1, 2.6, 3.6, 15.0, 1.3, 13.6, mats.brushedBrass, true);
-  cyl(f1, 0.55, 0.65, 0.8, 16, 15.0, 3.45, 13.6, mats.tricornBlack, true);
+  box(f1, 1.1, 2.6, 2.6, 15.0, 1.3, 13.5, mats.brushedBrass, true);
+  cyl(f1, 0.55, 0.65, 0.8, 16, 15.0, 3.45, 13.5, mats.tricornBlack, true);
   addInteriorLight(f1, 11.0, 8.6, 18.5, 1.5, 20, 0xffe6c4);
 
   box(f1, 6.8, 0.05, 7.4, -1.2, 0.03, 20.8, mats.rugShag, false, true);
@@ -973,21 +988,28 @@ export function buildInterior(THREE, mats, floor1Group, floor2Group, colliders, 
   }
   box(f2, 0.65, 0.24, 0.55, 22.85, Y2 + 2.1, -10.7, mats.trimWhite);
 
-  box(f2, 0.1, 7.8, 4.3, 21.2, Y2 + 3.9, -4.8, mats.railingGlass || mats.clearGlass);
-  const showerNiche = box(f2, 2.2, 0.1, 0.2, 23.8, Y2 + 4.8, -2.75, mats.warmLedGlow, false, false);
+  // Walk-In Glass Shower on X = 13.5..18.0, Z = -6.8..-2.5 (opposite side of WIC door from Tub — exact floor2.png!)
+  box(f2, 0.08, 7.8, 4.3, 18.0, Y2 + 3.9, -4.65, mats.railingGlass || mats.clearGlass);
+  box(f2, 2.5, 7.8, 0.08, 16.75, Y2 + 3.9, -6.8, mats.railingGlass || mats.clearGlass);
+  box(f2, 0.12, 0.12, 4.35, 18.0, Y2 + 7.8, -4.65, mats.tricornBlack);
+  const showerNiche = box(f2, 0.18, 0.12, 2.2, 13.82, Y2 + 4.8, -4.65, mats.warmLedGlow, false, false);
   lightTargets.coves.push(showerNiche);
-  cyl(f2, 0.72, 0.62, 1.5, 14, 25.4, Y2 + 0.75, -4.0, mats.trimWhite);
+  cyl(f2, 0.45, 0.45, 0.05, 16, 15.8, Y2 + 7.95, -4.65, mats.tricornBlack);
+  // Toilet inside Enclosed WC Room (X = 22.4..27.5, Z = -5.8..-2.5)
+  cyl(f2, 0.72, 0.62, 1.5, 14, 25.6, Y2 + 0.75, -4.15, mats.trimWhite);
   addInteriorLight(f2, 20.5, Y2 + 7.8, -8.5, 1.8, 20, 0xfff0d6);
 
-  // 6c. WIC & Laundry
-  box(f2, 10.5, 7.6, 1.6, 20.8, Y2 + 3.8, -1.4, mats.walnutWood);
-  box(f2, 4.2, 2.8, 2.0, 21.0, Y2 + 1.4, 1.5, mats.walnutWood);
-  box(f2, 2.4, 2.9, 2.4, 18.2, Y2 + 1.45, 9.8, mats.trimWhite);
-  box(f2, 2.4, 2.9, 2.4, 20.9, Y2 + 1.45, 9.8, mats.trimWhite);
-  cyl(f2, 0.75, 0.75, 0.1, 20, 18.2, Y2 + 1.65, 8.58, mats.tricornBlack).rotation.x = Math.PI * 0.5;
-  cyl(f2, 0.75, 0.75, 0.1, 20, 20.9, Y2 + 1.65, 8.58, mats.tricornBlack).rotation.x = Math.PI * 0.5;
-  box(f2, 9.2, 0.16, 2.6, 21.6, Y2 + 3.0, 9.8, mats.calacattaQuartz);
-  box(f2, 3.4, 2.9, 2.4, 24.4, Y2 + 1.45, 9.8, mats.walnutWood);
+  // 6c. Pass-Through Primary Walk-In Closet -> Laundry Room (100% clear central corridor X = 18.2..22.2!)
+  box(f2, 1.45, 7.8, 6.4, 14.45, Y2 + 3.9, 1.25, mats.walnutWood);
+  box(f2, 1.45, 7.8, 6.4, 26.45, Y2 + 3.9, 1.25, mats.walnutWood);
+  // Laundry Washer & Dryer + Quartz Countertop along Z = 10.1 (X = 22.4..27.1) & Utility Sink on X = 26.2 — clear of pass-through door!
+  box(f2, 2.3, 2.9, 2.3, 23.4, Y2 + 1.45, 10.1, mats.trimWhite);
+  box(f2, 2.3, 2.9, 2.3, 25.85, Y2 + 1.45, 10.1, mats.trimWhite);
+  cyl(f2, 0.72, 0.72, 0.1, 20, 23.4, Y2 + 1.65, 8.92, mats.tricornBlack).rotation.x = Math.PI * 0.5;
+  cyl(f2, 0.72, 0.72, 0.1, 20, 25.85, Y2 + 1.65, 8.92, mats.tricornBlack).rotation.x = Math.PI * 0.5;
+  box(f2, 4.9, 0.16, 2.5, 24.6, Y2 + 3.0, 10.1, mats.calacattaQuartz);
+  box(f2, 1.8, 2.9, 2.8, 26.25, Y2 + 1.45, 6.9, mats.walnutWood);
+  box(f2, 1.9, 0.16, 2.9, 26.2, Y2 + 3.0, 6.9, mats.calacattaQuartz);
 
   // 6d. Family / Media Lounge
   box(f2, 11.2, 0.05, 12.6, -19.8, Y2 + 0.03, -9.5, mats.bedroomCarpet, false, true);
@@ -1004,27 +1026,35 @@ export function buildInterior(THREE, mats, floor1Group, floor2Group, colliders, 
   addIndoorPlant(f2, -25.4, Y2, -16.4, true);
   box(f2, 1.5, 2.0, 6.8, -12.6, Y2 + 1.0, -9.5, mats.tricornBlack);
   box(f2, 0.14, 3.05, 5.3, -11.9, Y2 + 4.85, -9.5, mats.tvScreen, false, false);
-  box(f2, 5.2, 3.0, 1.8, -24.2, Y2 + 1.5, 1.8, mats.walnutWood);
-  box(f2, 5.3, 0.14, 1.9, -24.2, Y2 + 3.06, 1.8, mats.calacattaQuartz);
+  box(f2, 5.2, 3.0, 1.8, -23.8, Y2 + 1.5, 2.8, mats.walnutWood);
+  box(f2, 5.3, 0.14, 1.9, -23.8, Y2 + 3.06, 2.8, mats.calacattaQuartz);
   addCeilingWafers(f2, Y2 + 8.98, [[-23.5, -13.5], [-16.0, -13.5], [-23.5, -5.5], [-16.0, -5.5], [-3.0, 2.8], [4.0, 2.8]]);
   addInteriorLight(f2, -19.5, Y2 + 7.8, -8.0, 1.85, 25, 0xffebd0);
 
-  // 6e. Secondary Bedrooms 2, 3, 4 & Baths
+  // 6e. Secondary Bedrooms 2, 3, 4 & Baths (Slim Channeled Headboard & Wall-Flush Framed Diptychs — photos 28 & 33!)
   const addBedroomSet = (bx, bz, bedRotY, opts = {}) => {
     const bg = new THREE.Group();
     bg.position.set(bx, Y2, bz);
     bg.rotation.y = bedRotY;
     addContactShadow(bg, 5.8, 6.8, 0, 0.03, 0.2);
     const hbMat = opts.whiteHeadboard ? mats.trimWhite : mats.upholsteryCharcoal;
-    box(bg, 5.4, 4.0, 0.5, 0, 2.0, -3.1, hbMat);
-    box(bg, 5.2, 1.0, 6.2, 0, 0.52, 0.1, mats.beddingWhite);
-    box(bg, 4.9, 0.78, 5.8, 0, 1.35, 0.2, mats.beddingWhite);
-    box(bg, 4.3, 1.2, 1.5, 0, 0.6, 3.85, opts.whiteHeadboard ? mats.rugShag : mats.cognacAccent);
-    box(bg, 1.8, 2.4, 0.08, -1.15, 5.3, -3.28, mats.abstractPainting || mats.cognacAccent);
-    box(bg, 1.8, 2.4, 0.08, 1.15, 5.3, -3.28, mats.abstractPainting || mats.tvScreen);
-    for (const sx of [-3.6, 3.6]) {
-      box(bg, 1.6, 1.9, 1.6, sx, 0.95, -2.5, mats.darkEspressoWood);
-      const shade = cyl(bg, 0.4, 0.48, 0.75, 12, sx, 2.75, -2.5, mats.warmLedGlow);
+    // Slim 2.2-inch Channeled Headboard flush against wall at lz = -3.32
+    box(bg, 5.4, 3.85, 0.18, 0, 1.95, -3.22, hbMat);
+    box(bg, 5.2, 0.95, 6.2, 0, 0.5, -0.05, mats.beddingWhite);
+    box(bg, 4.9, 0.76, 5.8, 0, 1.32, 0.05, mats.beddingWhite);
+    for (const px of [-1.25, 1.25]) {
+      box(bg, 2.0, 0.95, 0.45, px, 2.05, -2.75, mats.boucleCream);
+    }
+    box(bg, 1.9, 0.58, 0.35, 0, 1.88, -2.35, mats.brushedBrass);
+    box(bg, 4.2, 1.25, 1.45, 0, 0.62, 3.75, opts.whiteHeadboard ? mats.rugShag : mats.cognacAccent);
+    // Gallery-Framed Diptych Paintings mounted FLUSH on the wall at lz = -3.30 (zero floating ledges!)
+    for (const dx of [-1.22, 1.22]) {
+      box(bg, 1.95, 2.55, 0.04, dx, 5.45, -3.31, mats.brushedBrass, false, false);
+      box(bg, 1.83, 2.43, 0.05, dx, 5.45, -3.29, mats.abstractPainting || mats.cognacAccent, false, false);
+    }
+    for (const sx of [-3.55, 3.55]) {
+      box(bg, 1.65, 1.95, 1.5, sx, 0.98, -2.55, opts.whiteNightstands ? mats.trimWhite : mats.tricornBlack);
+      const shade = cyl(bg, 0.38, 0.44, 0.78, 16, sx, 2.42, -2.55, mats.warmLedGlow);
       lightTargets.coves.push(shade);
     }
     if (opts.hasDesk) {
@@ -1034,23 +1064,31 @@ export function buildInterior(THREE, mats, floor1Group, floor2Group, colliders, 
     f2.add(bg);
   };
 
-  addBedroomSet(-23.8, 14.8, Math.PI * 0.5, { hasDesk: true });
-  addInteriorLight(f2, -21.0, Y2 + 7.6, 15.0, 1.65, 20, 0xffe6c4);
+  // Bedroom 2 (NW Corner — flush against X = -27.5 wall, photo 33!)
+  addBedroomSet(-23.85, 15.2, Math.PI * 0.5, { hasDesk: true, whiteNightstands: true });
+  addInteriorLight(f2, -21.0, Y2 + 7.6, 15.2, 1.65, 20, 0xffe6c4);
 
-  addBedroomSet(-8.6, 18.8, Math.PI * 0.5, { whiteHeadboard: true });
+  // Bedroom 3 (Front-Center — flush against X = +0.6 right wall so window is on right, exact photo 28 & floor2.png!)
+  addBedroomSet(-2.78, 18.8, -Math.PI * 0.5, { whiteHeadboard: true });
+  // Built-in Closet Doors on X = -12.2 left wall of Bedroom 3 per floor2.png!
+  box(f2, 0.16, 7.2, 5.2, -11.82, Y2 + 3.6, 18.2, mats.trimWhite);
   addInteriorLight(f2, -5.8, Y2 + 7.6, 18.8, 1.65, 20, 0xffe6c4);
 
-  addBedroomSet(11.4, 15.6, 0, { whiteHeadboard: false });
-  addInteriorLight(f2, 11.4, Y2 + 7.6, 17.5, 1.7, 20, 0xffe6c4);
+  // Bedroom 4 (Front-Right En-Suite — flush against Z = 11.6 wall, photo 01!)
+  addBedroomSet(12.2, 15.2, 0, { whiteHeadboard: false });
+  addInteriorLight(f2, 11.8, Y2 + 7.6, 17.5, 1.7, 20, 0xffe6c4);
 
-  box(f2, 4.6, 2.7, 1.8, -19.5, Y2 + 1.35, 4.2, mats.walnutWood);
-  box(f2, 4.7, 0.14, 1.9, -19.5, Y2 + 2.75, 4.2, mats.calacattaQuartz);
-  box(f2, 2.6, 1.9, 4.8, -25.8, Y2 + 0.95, 5.75, mats.trimWhite);
+  // Upper Hall Bath 2 (Z = 4.0..9.0)
+  box(f2, 4.6, 2.7, 1.8, -19.5, Y2 + 1.35, 5.15, mats.walnutWood);
+  box(f2, 4.7, 0.14, 1.9, -19.5, Y2 + 2.75, 5.15, mats.calacattaQuartz);
+  box(f2, 2.6, 1.9, 4.6, -25.8, Y2 + 0.95, 6.5, mats.trimWhite);
 
-  box(f2, 1.8, 2.7, 4.2, 26.2, Y2 + 1.35, 16.5, mats.walnutWood);
-  box(f2, 1.9, 0.14, 4.3, 26.15, Y2 + 2.75, 16.5, mats.calacattaQuartz);
-  box(f2, 4.6, 7.4, 0.1, 23.5, Y2 + 3.7, 14.0, mats.railingGlass || mats.clearGlass);
-  box(f2, 4.8, 0.12, 0.14, 23.5, Y2 + 7.35, 14.0, mats.tricornBlack);
+  // Bedroom 4 En-Suite Bath 3 (X = 18.6..27.5, Z = 11.5..21.8)
+  box(f2, 1.8, 2.7, 4.2, 26.2, Y2 + 1.35, 16.6, mats.walnutWood);
+  box(f2, 1.9, 0.14, 4.3, 26.15, Y2 + 2.75, 16.6, mats.calacattaQuartz);
+  box(f2, 4.8, 7.4, 0.1, 21.2, Y2 + 3.7, 14.1, mats.railingGlass || mats.clearGlass);
+  box(f2, 4.9, 0.12, 0.14, 21.2, Y2 + 7.35, 14.1, mats.tricornBlack);
+  cyl(f2, 0.72, 0.62, 1.5, 14, 25.8, Y2 + 0.75, 20.1, mats.trimWhite);
 
   return { f1Interior: f1, f2Interior: f2 };
 }
