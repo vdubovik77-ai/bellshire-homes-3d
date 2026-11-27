@@ -121,34 +121,54 @@ export function buildSiteAndLandscape(THREE, mats, lightTargets, walkableMeshes 
     siteGroup.add(tuft);
   }
 
-  // Architectural Multi-Branching Ornamental Trees (Front Center-Left & Uplighted Front-Right — photo 01!)
+  // Architectural Multi-Stem Ornamental Specimen Trees (Delicate fine twigs matching photos 01, 02 & 04!)
   function addBranchingOrnamentalTree(tx, ty, tz, height = 10.5, lit = false) {
     const g = new THREE.Group();
     g.position.set(tx, ty, tz);
-    const mainTrunk = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.2, height * 0.36, 8), mats.treeTrunk);
-    mainTrunk.position.y = height * 0.18;
-    g.add(mainTrunk);
-
-    const branches = [
-      [-0.28, 0.14, 0.62],
-      [0.24, -0.18, 0.66],
-      [0.08, 0.28, 0.68],
-      [-0.15, -0.24, 0.6],
-      [0.32, 0.12, 0.56]
+    const stems = [
+      [-0.22, 0.1, 0.96, -0.14, 0.08],
+      [0.2, -0.14, 1.0, 0.12, -0.1],
+      [0.04, 0.22, 0.92, -0.05, 0.15],
+      [-0.14, -0.18, 0.88, 0.09, -0.12]
     ];
-    for (const [rx, rz, lenRatio] of branches) {
-      const bLen = height * lenRatio;
-      const limb = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.08, bLen, 6), mats.treeTrunk);
-      limb.position.set(rx * 2.2, height * 0.34 + bLen * 0.42, rz * 2.2);
-      limb.rotation.set(rz, 0, -rx);
-      limb.castShadow = true;
-      g.add(limb);
+    for (const [sx, sz, hRatio, tiltX, tiltZ] of stems) {
+      const sLen = height * 0.44 * hRatio;
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.075, sLen, 7), mats.treeTrunk);
+      stem.position.set(sx * 0.55, sLen * 0.48, sz * 0.55);
+      stem.rotation.set(tiltZ, 0, -tiltX);
+      stem.castShadow = true;
+      g.add(stem);
 
-      // Delicate airy spring/autumn foliage twigs at branch tips
-      const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95, 0), mats.cognacAccent);
-      crown.scale.set(1.2, 0.65, 1.2);
-      crown.position.set(rx * 4.2, height * 0.34 + bLen * 0.86, rz * 4.2);
-      g.add(crown);
+      const topX = sx * 0.55 + tiltX * sLen * 0.48;
+      const topY = sLen * 0.94;
+      const topZ = sz * 0.55 + tiltZ * sLen * 0.48;
+      const forks = [
+        [-0.26, 0.16, 0.54],
+        [0.22, -0.18, 0.58],
+        [0.06, 0.28, 0.52],
+        [-0.16, -0.24, 0.5]
+      ];
+      for (const [fx, fz, fRatio] of forks) {
+        const bLen = height * fRatio * hRatio;
+        const limb = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.034, bLen, 6), mats.treeTrunk);
+        limb.position.set(topX + fx * bLen * 0.42, topY + bLen * 0.44, topZ + fz * bLen * 0.42);
+        limb.rotation.set(fz * 0.95, 0, -fx * 0.95);
+        limb.castShadow = true;
+        g.add(limb);
+
+        // Fine secondary twigs fanning out at the upper canopy
+        for (const [twx, twz] of [[-0.22, 0.18], [0.24, -0.15]]) {
+          const tLen = bLen * 0.48;
+          const twig = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.014, tLen, 5), mats.treeTrunk);
+          twig.position.set(
+            topX + fx * bLen * 0.78 + (fx + twx) * tLen * 0.36,
+            topY + bLen * 0.8 + tLen * 0.4,
+            topZ + fz * bLen * 0.78 + (fz + twz) * tLen * 0.36
+          );
+          twig.rotation.set((fz + twz) * 0.85, 0, -(fx + twx) * 0.85);
+          g.add(twig);
+        }
+      }
     }
     if (lit) {
       const spot = box(0.28, 0.22, 0.28, tx, ty + 0.1, tz + 0.6, mats.warmLedGlow, false, false);

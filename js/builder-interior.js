@@ -1000,9 +1000,182 @@ export function buildInterior(THREE, mats, floor1Group, floor2Group, colliders, 
   cyl(f2, 0.72, 0.62, 1.5, 14, 25.6, Y2 + 0.75, -4.15, mats.trimWhite);
   addInteriorLight(f2, 20.5, Y2 + 7.8, -8.5, 1.8, 20, 0xfff0d6);
 
-  // 6c. Pass-Through Primary Walk-In Closet -> Laundry Room (100% clear central corridor X = 18.2..22.2!)
-  box(f2, 1.45, 7.8, 6.4, 14.45, Y2 + 3.9, 1.25, mats.walnutWood);
-  box(f2, 1.45, 7.8, 6.4, 26.45, Y2 + 3.9, 1.25, mats.walnutWood);
+  // 6c. Pass-Through Primary Walk-In Closet (U-Shaped Custom R&S Organizers per Sheet A8!) -> Laundry Room
+  {
+    const garmentPalette = [
+      mats.beddingWhite,
+      mats.boucleCream,
+      mats.upholsteryCharcoal,
+      mats.velvetTaupe,
+      mats.cognacAccent,
+      mats.sheerLinen || mats.beddingWhite
+    ];
+
+    const addHangingRack = (axis, rx, rodY, rz, len, count, gHeight = 2.45) => {
+      // Matte-black steel hanging rod + end wall/panel brackets
+      const rod = cyl(f2, 0.032, 0.032, len, 12, rx, rodY, rz, mats.tricornBlack, true);
+      if (axis === 'x') {
+        rod.rotation.z = Math.PI * 0.5;
+      } else {
+        rod.rotation.x = Math.PI * 0.5;
+      }
+      for (let i = 0; i < count; i++) {
+        const t = count === 1 ? 0 : (i / (count - 1) - 0.5) * (len - 0.36);
+        const gx = axis === 'x' ? rx + t : rx;
+        const gz = axis === 'z' ? rz + t : rz;
+        const gMat = garmentPalette[(i * 3 + Math.round(Math.abs(rx + rz))) % garmentPalette.length];
+        const hDrop = gHeight * (0.86 + ((i * 7) % 4) * 0.06);
+        const thick = 0.13 + ((i % 3) * 0.025);
+        const shoulderW = 1.18;
+
+        // Metal hanger hook + slim wooden/black shoulder bar
+        cyl(f2, 0.008, 0.008, 0.16, 6, gx, rodY - 0.07, gz, mats.tricornBlack);
+        if (axis === 'x') {
+          box(f2, 0.035, 0.05, 0.92, gx, rodY - 0.16, gz, mats.walnutWood);
+          box(f2, thick, hDrop, shoulderW, gx, rodY - 0.18 - hDrop * 0.5, gz, gMat, true);
+        } else {
+          box(f2, 0.92, 0.05, 0.035, gx, rodY - 0.16, gz, mats.walnutWood);
+          box(f2, shoulderW, hDrop, thick, gx, rodY - 0.18 - hDrop * 0.5, gz, gMat, true);
+        }
+      }
+    };
+
+    const addFoldedStack = (fx, fy, fz, w = 0.95, d = 0.95) => {
+      box(f2, w, 0.14, d, fx, fy + 0.07, fz, mats.upholsteryCharcoal);
+      box(f2, w * 0.94, 0.14, d * 0.94, fx, fy + 0.21, fz, mats.boucleCream);
+      box(f2, w * 0.88, 0.13, d * 0.88, fx, fy + 0.35, fz, mats.velvetTaupe);
+    };
+
+    const addShoeRow = (axis, sx, sy, sz, len, pairs = 3) => {
+      const shoeMats = [mats.tricornBlack, mats.cognacAccent, mats.velvetTaupe, mats.boucleCream];
+      for (let p = 0; p < pairs; p++) {
+        const off = pairs === 1 ? 0 : (p / (pairs - 1) - 0.5) * (len - 0.55);
+        const sm = shoeMats[p % shoeMats.length];
+        for (const side of [-0.13, 0.13]) {
+          if (axis === 'x') {
+            box(f2, 0.21, 0.18, 0.72, sx + off + side, sy + 0.09, sz, sm);
+          } else {
+            box(f2, 0.72, 0.18, 0.21, sx, sy + 0.09, sz + off + side, sm);
+          }
+        }
+      }
+    };
+
+    // --- 1. WEST U-SHAPED CUSTOM CLOSET SYSTEM (X = 13.76..18.12, Z = -2.24..+4.74) ---
+    // Crisp satin-white vertical partition uprights (0.07' architectural melamine, NOT solid crates!)
+    for (const pz of [-2.2, -0.15, 2.45, 4.7]) {
+      box(f2, 1.34, 7.55, 0.07, 14.44, Y2 + 3.78, pz, mats.trimWhite);
+    }
+    // North & South U-return outer end panels at X = 18.10 (clear of X = 18.6..21.8 doors!)
+    box(f2, 0.07, 7.55, 1.32, 18.1, Y2 + 3.78, -1.58, mats.trimWhite);
+    box(f2, 0.07, 7.55, 1.32, 18.1, Y2 + 3.78, 4.08, mats.trimWhite);
+
+    // Continuous U-Shaped Top Shelf (Y2 + 6.85) + Storage Linen Boxes above
+    box(f2, 1.36, 0.08, 6.96, 14.44, Y2 + 6.85, 1.25, mats.trimWhite);
+    box(f2, 3.0, 0.08, 1.32, 16.6, Y2 + 6.85, -1.58, mats.trimWhite);
+    box(f2, 3.0, 0.08, 1.32, 16.6, Y2 + 6.85, 4.08, mats.trimWhite);
+    for (const bz of [-1.25, 0.65, 1.75, 3.65]) {
+      box(f2, 1.05, 0.58, 0.88, 14.42, Y2 + 7.18, bz, mats.boucleCream);
+    }
+    box(f2, 0.92, 0.55, 1.0, 16.5, Y2 + 7.17, -1.58, mats.velvetTaupe);
+    box(f2, 0.92, 0.55, 1.0, 16.5, Y2 + 7.17, 4.08, mats.boucleCream);
+
+    // Center West Built-In 4-Drawer Chest + Quartz Valet Counter + Open Display Shelves (Z = -0.15..+2.45)
+    box(f2, 1.28, 2.84, 2.52, 14.42, Y2 + 1.42, 1.15, mats.trimWhite);
+    for (let d = 0; d < 4; d++) {
+      const dy = Y2 + 0.42 + d * 0.64;
+      box(f2, 0.06, 0.56, 2.42, 15.09, dy, 1.15, mats.walnutWood);
+      box(f2, 0.07, 0.035, 0.58, 15.14, dy + 0.1, 1.15, mats.tricornBlack);
+    }
+    box(f2, 1.38, 0.09, 2.58, 14.45, Y2 + 2.9, 1.15, mats.calacattaQuartz);
+    box(f2, 0.62, 0.07, 0.95, 14.55, Y2 + 2.98, 1.15, mats.brushedBrass);
+    for (const sy of [4.05, 5.18, 6.12]) {
+      box(f2, 1.32, 0.07, 2.52, 14.43, Y2 + sy, 1.15, mats.trimWhite);
+    }
+    addFoldedStack(14.46, Y2 + 4.09, 0.55, 0.92, 0.95);
+    addFoldedStack(14.46, Y2 + 4.09, 1.75, 0.92, 0.95);
+    addFoldedStack(14.46, Y2 + 5.22, 1.15, 0.92, 1.05);
+    // Designer handbag & hat box on upper cubbies
+    box(f2, 0.55, 0.52, 0.78, 14.52, Y2 + 6.42, 0.65, mats.cognacAccent);
+    cyl(f2, 0.42, 0.42, 0.44, 18, 14.5, Y2 + 6.38, 1.72, mats.boucleCream);
+    // Warm vertical recessed LED closet strips inside center tower
+    for (const lz of [-0.08, 2.38]) {
+      const strip = box(f2, 0.04, 3.85, 0.04, 15.04, Y2 + 4.9, lz, mats.warmLedGlow, false, false);
+      lightTargets.coves.push(strip);
+    }
+
+    // West Double-Hang Bays (Z = -2.16..-0.2 & Z = 2.5..4.66) + North/South U-Return Racks & Shoe Shelves
+    for (const [zMid, span] of [[-1.18, 1.94], [3.58, 2.12]]) {
+      box(f2, 1.3, 0.07, span, 14.43, Y2 + 3.62, zMid, mats.trimWhite);
+      addHangingRack('z', 14.52, Y2 + 6.52, zMid, span - 0.08, 5, 2.35);
+      addHangingRack('z', 14.52, Y2 + 3.32, zMid, span - 0.08, 5, 2.25);
+    }
+    // North U-Return (X = 15.12..18.06, Z = -1.58): Full-Length Coats/Dresses + Bottom Shoe Shelf
+    addHangingRack('x', 16.58, Y2 + 6.52, -1.55, 2.86, 6, 3.85);
+    box(f2, 2.94, 0.06, 1.26, 16.6, Y2 + 0.32, -1.58, mats.trimWhite);
+    box(f2, 2.94, 0.06, 1.26, 16.6, Y2 + 1.05, -1.58, mats.trimWhite);
+    addShoeRow('x', 16.6, Y2 + 0.35, -1.55, 2.6, 3);
+    addShoeRow('x', 16.6, Y2 + 1.08, -1.55, 2.6, 3);
+
+    // South U-Return (X = 15.12..18.06, Z = +4.08): Upper Shirts/Blazers + 3-Tier Open Shoe Display
+    addHangingRack('x', 16.58, Y2 + 6.52, 4.05, 2.86, 6, 2.55);
+    for (const shY of [0.32, 1.12, 1.92]) {
+      box(f2, 2.94, 0.06, 1.26, 16.6, Y2 + shY, 4.08, mats.trimWhite);
+      addShoeRow('x', 16.6, Y2 + shY + 0.03, 4.05, 2.6, 3);
+    }
+
+    // --- 2. EAST U-SHAPED CUSTOM CLOSET SYSTEM (X = 22.95..27.18, Z = -2.24..+4.74) ---
+    for (const pz of [-2.2, 0.05, 2.45, 4.7]) {
+      box(f2, 1.34, 7.55, 0.07, 26.52, Y2 + 3.78, pz, mats.trimWhite);
+    }
+    box(f2, 0.07, 7.55, 1.32, 22.96, Y2 + 3.78, -1.58, mats.trimWhite);
+    box(f2, 0.07, 7.55, 1.32, 22.96, Y2 + 3.78, 4.08, mats.trimWhite);
+
+    // Continuous East U-Shaped Top Shelf (Y2 + 6.85) + Storage Bins
+    box(f2, 1.36, 0.08, 6.96, 26.52, Y2 + 6.85, 1.25, mats.trimWhite);
+    box(f2, 2.88, 0.08, 1.32, 24.42, Y2 + 6.85, -1.58, mats.trimWhite);
+    box(f2, 2.88, 0.08, 1.32, 24.42, Y2 + 6.85, 4.08, mats.trimWhite);
+    for (const bz of [-1.15, 1.25, 3.65]) {
+      box(f2, 1.05, 0.58, 0.92, 26.54, Y2 + 7.18, bz, mats.boucleCream);
+    }
+
+    // Center East Built-In 4-Drawer Vanity Bank + Backlit Dressing Mirror (Z = 0.05..2.45)
+    box(f2, 1.28, 2.84, 2.34, 26.54, Y2 + 1.42, 1.25, mats.trimWhite);
+    for (let d = 0; d < 4; d++) {
+      const dy = Y2 + 0.42 + d * 0.64;
+      box(f2, 0.06, 0.56, 2.24, 25.87, dy, 1.25, mats.walnutWood);
+      box(f2, 0.07, 0.035, 0.56, 25.82, dy + 0.1, 1.25, mats.tricornBlack);
+    }
+    box(f2, 1.38, 0.09, 2.38, 26.51, Y2 + 2.9, 1.25, mats.calacattaQuartz);
+    // Tall Framed Dressing Mirror + Warm Vertical Side LED Glow
+    box(f2, 0.06, 3.55, 1.88, 27.1, Y2 + 4.92, 1.25, mats.tricornBlack);
+    box(f2, 0.04, 3.4, 1.74, 27.06, Y2 + 4.92, 1.25, mats.mirrorSurface, false);
+    for (const mz of [0.24, 2.26]) {
+      const mGlow = box(f2, 0.04, 3.45, 0.04, 27.05, Y2 + 4.92, mz, mats.warmLedGlow, false, false);
+      lightTargets.coves.push(mGlow);
+    }
+
+    // East Double-Hang Bays + North/South U-Return Racks
+    for (const [zMid, span] of [[-1.08, 2.14], [3.58, 2.12]]) {
+      box(f2, 1.3, 0.07, span, 26.53, Y2 + 3.62, zMid, mats.trimWhite);
+      addHangingRack('z', 26.44, Y2 + 6.52, zMid, span - 0.08, 5, 2.35);
+      addHangingRack('z', 26.44, Y2 + 3.32, zMid, span - 0.08, 5, 2.25);
+    }
+    addHangingRack('x', 24.42, Y2 + 6.52, -1.55, 2.74, 5, 2.65);
+    box(f2, 2.8, 0.06, 1.26, 24.42, Y2 + 0.35, -1.58, mats.trimWhite);
+    box(f2, 2.8, 0.06, 1.26, 24.42, Y2 + 1.15, -1.58, mats.trimWhite);
+    addShoeRow('x', 24.42, Y2 + 0.38, -1.55, 2.45, 3);
+    addShoeRow('x', 24.42, Y2 + 1.18, -1.55, 2.45, 3);
+
+    addHangingRack('x', 24.42, Y2 + 6.52, 4.05, 2.74, 5, 3.75);
+    box(f2, 2.8, 0.06, 1.26, 24.42, Y2 + 0.35, 4.08, mats.trimWhite);
+    addShoeRow('x', 24.42, Y2 + 0.38, 4.05, 2.45, 3);
+
+    // Ceiling Wafer Lights, Warm WIC Illumination & Blueprint 22"x30" Attic Access Trim ([X] on floor2.png!)
+    addCeilingWafers(f2, Y2 + 8.98, [[16.9, 1.25], [23.5, 1.25], [20.2, 8.2]]);
+    addInteriorLight(f2, 20.4, Y2 + 7.85, 1.25, 1.75, 16, 0xfff2dc);
+    box(f2, 2.45, 0.04, 1.85, 23.6, Y2 + 8.98, 0.35, mats.trimWhite, false, false);
+  }
   // Laundry Washer & Dryer + Quartz Countertop along Z = 10.1 (X = 22.4..27.1) & Utility Sink on X = 26.2 — clear of pass-through door!
   box(f2, 2.3, 2.9, 2.3, 23.4, Y2 + 1.45, 10.1, mats.trimWhite);
   box(f2, 2.3, 2.9, 2.3, 25.85, Y2 + 1.45, 10.1, mats.trimWhite);

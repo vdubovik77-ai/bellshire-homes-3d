@@ -208,7 +208,7 @@ function buildWalnutPBR(THREE, aniso, withChevron = false) {
   };
 }
 
-// 3. James Hardie 8" Smooth Lap Siding — SW 9170 Acier
+// 3. James Hardie 8" Smooth Lap Siding — SW 9170 Acier (Cool Light Silver-Grey)
 function buildLapSidingPBR(THREE, aniso) {
   const { canvas, ctx } = makeCanvas(512, 512);
   const { canvas: hCanvas, ctx: hCtx } = makeCanvas(512, 512);
@@ -218,13 +218,13 @@ function buildLapSidingPBR(THREE, aniso) {
   for (let i = 0; i < courses; i++) {
     const y = i * ch;
     const grad = ctx.createLinearGradient(0, y, 0, y + ch);
-    grad.addColorStop(0, '#7f8489');
-    grad.addColorStop(0.16, '#90959a');
-    grad.addColorStop(0.88, '#969a9f');
-    grad.addColorStop(1.0, '#5f6368');
+    grad.addColorStop(0, '#9fa6ae');
+    grad.addColorStop(0.16, '#adb4bc');
+    grad.addColorStop(0.88, '#b4bbc3');
+    grad.addColorStop(1.0, '#78808a');
     ctx.fillStyle = grad;
     ctx.fillRect(0, y, 512, ch);
-    ctx.fillStyle = 'rgba(26,29,33,0.72)';
+    ctx.fillStyle = 'rgba(26,30,36,0.72)';
     ctx.fillRect(0, y + ch - 2.5, 512, 2.5);
 
     const hGrad = hCtx.createLinearGradient(0, y, 0, y + ch);
@@ -240,11 +240,11 @@ function buildLapSidingPBR(THREE, aniso) {
   };
 }
 
-// 4. James Hardie Architectural Panels — SW 7020 Black Fox
+// 4. James Hardie Architectural Panels — Cool Charcoal-Slate Grey (2nd Floor Central Facade)
 function buildBlackFoxPBR(THREE, aniso) {
   const { canvas, ctx } = makeCanvas(512, 512);
   const { canvas: hCanvas, ctx: hCtx } = makeCanvas(512, 512);
-  ctx.fillStyle = '#3d3a39';
+  ctx.fillStyle = '#525862';
   ctx.fillRect(0, 0, 512, 512);
   hCtx.fillStyle = '#b8b8b8';
   hCtx.fillRect(0, 0, 512, 512);
@@ -253,11 +253,11 @@ function buildBlackFoxPBR(THREE, aniso) {
   for (let r = 0; r < 3; r++) {
     for (let c = 0; c < 3; c++) {
       const d = ((r * 5 + c) % 3 - 1) * 3;
-      ctx.fillStyle = `rgb(${62 + d}, ${59 + d}, ${58 + d})`;
+      ctx.fillStyle = `rgb(${84 + d}, ${90 + d}, ${99 + d})`;
       ctx.fillRect(splits[c] + 3, splits[r] + 3, splits[c + 1] - splits[c] - 6, splits[r + 1] - splits[r] - 6);
     }
   }
-  ctx.fillStyle = '#181616';
+  ctx.fillStyle = '#181b20';
   hCtx.fillStyle = '#181818';
   for (const p of [0, 170, 341]) {
     ctx.fillRect(p, 0, 4.5, 512);
@@ -869,11 +869,15 @@ export function createMaterials(THREE, renderer) {
   const porcDarkNormal = loadTex('assets/textures/porcelain_dark_normal.jpg', 1.8, 2.2, false, porcelainDark.normalMap);
   const porcSpaAlbedo = loadTex('assets/textures/porcelain_spa_albedo.jpg', 2.2, 2.2, true, porcelainSpa.map);
 
-  // Exterior Lavastone, Resysta & Shingles 1K PBR
+  // Exterior Lavastone, Resysta, Grey Architectural Panels, Acier Lap & Shingles 1K PBR
   const lavaAlbedo = loadTex('assets/textures/lavastone_albedo.jpg', 1.5, 3.2, true, lavastone.map);
   const lavaNormal = loadTex('assets/textures/lavastone_normal.jpg', 1.5, 3.2, false, lavastone.normalMap);
   const resVAlbedo = loadTex('assets/textures/resysta_albedo.jpg', 3.4, 1.8, true, resystaV.map);
   const resVNormal = loadTex('assets/textures/resysta_normal.jpg', 3.4, 1.8, false, resystaV.normalMap);
+  const blackFoxAlbedo = loadTex('assets/textures/blackfox_albedo.jpg', 1.15, 0.95, true, blackFox.map);
+  const blackFoxNormal = loadTex('assets/textures/blackfox_normal.jpg', 1.15, 0.95, false, blackFox.normalMap);
+  const acierAlbedo = loadTex('assets/textures/acier_albedo.jpg', 2.0, 1.35, true, lap.map);
+  const acierNormal = loadTex('assets/textures/acier_normal.jpg', 2.0, 1.35, false, lap.normalMap);
   const shingleAlbedo = loadTex('assets/textures/shingle_albedo.jpg', 7.0, 5.0, true, shingles.map);
   const shingleNormal = loadTex('assets/textures/shingle_normal.jpg', 7.0, 5.0, false, shingles.normalMap);
 
@@ -903,18 +907,18 @@ export function createMaterials(THREE, renderer) {
   return {
     // Exterior PBR Cladding
     sidingAcier: new THREE.MeshStandardMaterial({
-      map: lap.map,
-      normalMap: lap.normalMap,
-      normalScale: new Vec2(0.95, 0.95),
-      roughness: 0.58,
+      map: acierAlbedo,
+      normalMap: acierNormal,
+      normalScale: new Vec2(1.05, 1.05),
+      roughness: 0.56,
       metalness: 0.05
     }),
     panelBlackFox: new THREE.MeshStandardMaterial({
-      map: blackFox.map,
-      normalMap: blackFox.normalMap,
-      normalScale: new Vec2(1.05, 1.05),
-      roughness: 0.48,
-      metalness: 0.1
+      map: blackFoxAlbedo,
+      normalMap: blackFoxNormal,
+      normalScale: new Vec2(1.15, 1.15),
+      roughness: 0.52,
+      metalness: 0.08
     }),
     resystaVert: new THREE.MeshStandardMaterial({
       map: resVAlbedo,

@@ -119,17 +119,18 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
       if (len <= 0.15) return;
       const midS = (a + b) * 0.5;
       const bbH = 0.48; // Crisp 5.75" Craftsman baseboard + stepped top cap
-      const bbY = y0 + bbH * 0.5 + 0.01;
+      const floorBaseY = floor === 2 ? Math.max(y0, HEIGHTS.f2Floor - 0.08) : y0;
+      const bbY = floorBaseY + bbH * 0.5 + 0.01;
       const sides = interiorSide === 0 ? [-1, 1] : [interiorSide];
       for (const sd of sides) {
         const off = sd * (thickness * 0.5 + 0.038);
         const capOff = sd * (thickness * 0.5 + 0.052);
         if (axis === 'x') {
           addBox(group, len, bbH, 0.075, midS, bbY, pos + off, mats.trimWhite, false, true);
-          addBox(group, len, 0.06, 0.095, midS, y0 + bbH + 0.02, pos + capOff, mats.trimWhite, false, true);
+          addBox(group, len, 0.06, 0.095, midS, floorBaseY + bbH + 0.02, pos + capOff, mats.trimWhite, false, true);
         } else {
           addBox(group, 0.075, bbH, len, pos + off, bbY, midS, mats.trimWhite, false, true);
-          addBox(group, 0.095, 0.06, len, pos + capOff, y0 + bbH + 0.02, midS, mats.trimWhite, false, true);
+          addBox(group, 0.095, 0.06, len, pos + capOff, floorBaseY + bbH + 0.02, midS, mats.trimWhite, false, true);
         }
       }
     };
@@ -562,10 +563,10 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
   };
   buildNumber218();
 
-  // Front Black Metal Canopy + Resysta Wood Soffit + Continuous Front Edge Warm LED Strip (photo 04!)
-  addBox(floor1Group, 26.2, 0.52, 6.6, 4.2, 10.45, 25.8, mats.tricornBlack);
-  addBox(floor1Group, 25.4, 0.08, 6.0, 4.2, 10.16, 25.7, mats.resystaSoffit, false, true);
-  const canopyLedStrip = addBox(floor1Group, 25.4, 0.09, 0.14, 4.2, 10.22, 28.98, mats.warmLedGlow, false, false);
+  // Front Black Metal Canopy + Resysta Wood Soffit + Continuous Front Edge Warm LED Strip (photo 01 & 04!)
+  addBox(floor1Group, 28.4, 0.52, 6.8, 4.4, 10.45, 25.7, mats.tricornBlack);
+  addBox(floor1Group, 27.6, 0.08, 6.2, 4.4, 10.16, 25.6, mats.resystaSoffit, false, true);
+  const canopyLedStrip = addBox(floor1Group, 27.6, 0.09, 0.14, 4.4, 10.22, 28.98, mats.warmLedGlow, false, false);
   lightTargets.sconces.push(canopyLedStrip);
   for (const lx of [8.2, 13.4]) {
     const puck = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 16), mats.warmLedGlow);
@@ -694,7 +695,7 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
   buildWall({ group: floor1Group, floor: 1, axis: 'x', pos: -8.0, s0: -30.0, s1: -24.5, y0: 0, y1: Y1, thickness: 0.4 });
 
   // =========================================================================
-  // 5. FLOOR 2 WALKABLE SLAB PLATES
+  // 5. FLOOR 2 WALKABLE SLAB PLATES (Inset inside exterior walls so zero white slab edge bleeds outside!)
   // =========================================================================
   const addFloor2Plate = (x0, x1, z0, z1, topMat) => {
     const w = x1 - x0;
@@ -702,32 +703,37 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
     const cx = (x0 + x1) * 0.5;
     const cz = (z0 + z1) * 0.5;
     const m = addBox(floor2Group, w, 1.32, d, cx, 10.66, cz, [
-      mats.wallWhite,
-      mats.wallWhite,
+      mats.tricornBlack,
+      mats.tricornBlack,
       topMat,
       mats.ceilingWhite,
-      mats.wallWhite,
-      mats.wallWhite
+      mats.tricornBlack,
+      mats.tricornBlack
     ], true, true);
     m.userData.walkable = true;
     m.userData.floorTag = 2;
     walkableMeshes.push(m);
   };
 
-  addFloor2Plate(-27.5, -11.5, -18.5, 4.0, mats.bedroomCarpet);
-  addFloor2Plate(-27.5, -14.5, 4.0, 9.0, mats.bathTile);
-  addFloor2Plate(-27.5, -14.5, 9.0, 21.5, mats.bedroomCarpet);
-  addFloor2Plate(-14.5, -11.5, 1.0, 21.5, mats.whiteOakFloor);
+  addFloor2Plate(-27.25, -11.5, -18.25, 4.0, mats.bedroomCarpet);
+  addFloor2Plate(-27.25, -14.5, 4.0, 9.0, mats.bathTile);
+  addFloor2Plate(-27.25, -14.5, 9.0, 21.25, mats.bedroomCarpet);
+  addFloor2Plate(-14.5, -11.5, 1.0, 21.25, mats.whiteOakFloor);
 
-  addFloor2Plate(9.5, 27.5, -34.0, -14.5, mats.whiteOakFloor);
+  addFloor2Plate(9.75, 27.25, -33.75, -14.5, mats.whiteOakFloor);
   addFloor2Plate(9.5, 13.5, -14.5, 11.6, mats.whiteOakFloor);
-  addFloor2Plate(13.5, 27.5, -14.5, -2.5, mats.bathTile);
-  addFloor2Plate(13.5, 27.5, -2.5, 5.0, mats.bedroomCarpet);
-  addFloor2Plate(13.5, 27.5, 5.0, 11.5, mats.bathTile);
+  addFloor2Plate(13.5, 27.25, -14.5, -2.5, mats.bathTile);
+  addFloor2Plate(13.5, 27.25, -2.5, 5.0, mats.bedroomCarpet);
+  addFloor2Plate(13.5, 27.25, 5.0, 11.5, mats.bathTile);
 
-  addFloor2Plate(-12.2, 0.6, 11.6, 25.4, mats.bedroomCarpet);
-  addFloor2Plate(0.6, 18.6, 11.6, 23.8, mats.bedroomCarpet);
-  addFloor2Plate(18.6, 27.5, 11.5, 21.8, mats.bathTile);
+  addFloor2Plate(-11.95, 0.6, 11.6, 25.1, mats.bedroomCarpet);
+  addFloor2Plate(0.6, 18.35, 11.6, 23.5, mats.bedroomCarpet);
+  addFloor2Plate(18.35, 27.25, 11.5, 21.55, mats.bathTile);
+
+  // Interior-only white bridge/hallway edge trim fascia facing the double-height Great Room atrium
+  addBox(floor2Group, 21.0, 1.33, 0.08, -1.0, 10.66, 0.98, mats.wallWhite, false, true);
+  addBox(floor2Group, 0.08, 1.33, 21.0, -11.52, 10.66, -9.5, mats.wallWhite, false, true);
+  addBox(floor2Group, 0.08, 1.33, 21.0, 9.48, 10.66, -9.5, mats.wallWhite, false, true);
 
   addFloor2Plate(-11.5, 9.5, 1.0, 4.5, mats.whiteOakFloor);
   addFloor2Plate(-11.5, -7.5, 4.5, 11.6, mats.whiteOakFloor);
@@ -746,71 +752,72 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
   lightTargets.coves.push(cove1, cove2, cove3, cove4);
 
   // =========================================================================
-  // 6. FLOOR 2 EXTERIOR WALLS — EXACT STEPPED CENTRAL BLACK FOX FACADE (photos 01 & 04!)
+  // 6. FLOOR 2 EXTERIOR WALLS — STEPPED GREY CENTRAL PANELS & ACIER WINGS (photos 01-04!)
   // =========================================================================
   const F2B = HEIGHTS.f2Floor;
+  const F2ExtBot = 10.35; // Wraps inter-floor rim joist continuously down to canopy/parapets (zero white gap!)
   const F2T = HEIGHTS.f2Ceiling;
 
-  // 6a. Left Forward Black Fox Volume (Bedroom 3 over Office: X = -12.2..+0.6, Z = +25.4, taller Y = 11.4..21.6)
+  // 6a. Left Forward Grey Panel Volume (Bedroom 3 over Office: X = -12.2..+0.6, Z = +25.4, taller Y = 10.35..21.6)
   buildWall({
     group: floor2Group, floor: 2, axis: 'x', pos: 25.4, s0: -12.2, s1: 0.6,
-    y0: F2B, y1: 21.6, thickness: 0.65, interiorSide: -1,
+    y0: F2ExtBot, y1: 21.6, thickness: 0.65, interiorSide: -1,
     faces: { posZ: mats.panelBlackFox, negZ: mats.wallWhite, posX: mats.panelBlackFox, negX: mats.panelBlackFox },
     openings: [
       // Asymmetric left casement + wide picture pane + upper transom (exact photo 01!)
       { a: -9.6, b: -1.2, yBot: 13.7, yTop: 19.8, type: 'window', cols: 2, mullionRatio: 0.33, transom: 0.23 }
     ]
   });
-  // Left return of Forward Black Fox Volume (X = -12.2, Z = 21.5..25.4)
+  // Left return of Forward Grey Panel Volume (X = -12.2, Z = 21.5..25.4)
   buildWall({
     group: floor2Group, floor: 2, axis: 'z', pos: -12.2, s0: 21.5, s1: 25.4,
-    y0: F2B, y1: 21.6, thickness: 0.6, interiorSide: 1,
+    y0: F2ExtBot, y1: 21.6, thickness: 0.6, interiorSide: 1,
     faces: { negX: mats.panelBlackFox, posX: mats.wallWhite }
   });
-  // Center Step Return between Forward & Recessed Black Fox Bays (X = +0.6, Z = 23.8..25.4) + Vertical Downspout!
+  // Center Step Return between Forward & Recessed Grey Panel Bays (X = +0.6, Z = 23.8..25.4) + Vertical Downspout!
   buildWall({
     group: floor2Group, floor: 2, axis: 'z', pos: 0.6, s0: 23.8, s1: 25.4,
-    y0: F2B, y1: 21.6, thickness: 0.6, interiorSide: -1,
+    y0: F2ExtBot, y1: 21.6, thickness: 0.6, interiorSide: -1,
     faces: { posX: mats.panelBlackFox, negX: mats.wallWhite }
   });
   addBox(floor2Group, 0.22, 10.2, 0.22, 0.85, 16.2, 24.15, mats.tricornBlack);
 
-  // 6b. Right Recessed Black Fox Volume (Bedroom 4 over Veranda: X = +0.6..+18.6, Z = +23.8, Y = 11.4..20.5)
+  // 6b. Right Recessed Grey Panel Volume (Bedroom 4 over Veranda: X = +0.6..+18.6, Z = +23.8, Y = 10.35..20.6)
   buildWall({
     group: floor2Group, floor: 2, axis: 'x', pos: 23.8, s0: 0.6, s1: 18.6,
-    y0: F2B, y1: 20.5, thickness: 0.65, interiorSide: -1,
+    y0: F2ExtBot, y1: 20.6, thickness: 0.65, interiorSide: -1,
     faces: { posZ: mats.panelBlackFox, negZ: mats.wallWhite, posX: mats.panelBlackFox },
     openings: [
       // Asymmetric 2-pane window WITHOUT transom on right half (exact photo 01 & 04!)
       { a: 7.8, b: 17.2, yBot: 13.7, yTop: 19.6, type: 'window', cols: 2, mullionRatio: 0.32 }
     ]
   });
-  // Right return of Recessed Black Fox Volume back to Acier wing (X = +18.6, Z = 21.8..23.8)
+  // Right return of Recessed Grey Panel Volume back to Acier wing (X = +18.6, Z = 21.8..23.8)
   buildWall({
     group: floor2Group, floor: 2, axis: 'z', pos: 18.6, s0: 21.8, s1: 23.8,
-    y0: F2B, y1: 20.5, thickness: 0.6, interiorSide: -1,
+    y0: F2ExtBot, y1: 20.6, thickness: 0.6, interiorSide: -1,
     faces: { posX: mats.panelBlackFox, negX: mats.wallWhite }
   });
 
-  // 6c. Front-Left Setback Acier Wing (Bedroom 2 above Garage: X = -27.5..-12.2, Z = +21.5, Y = 11.4..19.9)
+  // 6c. Front-Left Setback Acier Wing (Bedroom 2 above Garage: X = -27.5..-12.2, Z = +21.5, Y = 10.35..20.42)
   buildWall({
     group: floor2Group, floor: 2, axis: 'x', pos: 21.5, s0: -27.5, s1: -12.2,
-    y0: F2B, y1: 19.9, thickness: 0.6, interiorSide: -1,
+    y0: F2ExtBot, y1: 20.42, thickness: 0.6, interiorSide: -1,
     faces: { posZ: mats.sidingAcier, negZ: mats.wallWhite },
     openings: [{ a: -25.6, b: -18.2, yBot: 13.3, yTop: 18.8, type: 'window', cols: 2, mullionRatio: 0.65 }]
   });
 
-  // 6d. Front-Right Setback Acier Wing (Bath 3 above Dining Room: X = +18.6..+27.5, Z = +21.8, Y = 11.4..20.4)
+  // 6d. Front-Right Setback Acier Wing (Bath 3 above Dining Room: X = +18.6..+27.5, Z = +21.8, Y = 10.35..20.55)
   buildWall({
     group: floor2Group, floor: 2, axis: 'x', pos: 21.8, s0: 18.6, s1: 27.5,
-    y0: F2B, y1: 20.4, thickness: 0.6, interiorSide: -1,
+    y0: F2ExtBot, y1: 20.55, thickness: 0.6, interiorSide: -1,
     faces: { posZ: mats.sidingAcier, negZ: mats.bathTile },
     openings: [{ a: 19.6, b: 21.8, yBot: 13.5, yTop: 19.5, type: 'window', cols: 1, frosted: true }]
   });
 
   buildWall({
     group: floor2Group, floor: 2, axis: 'z', pos: -27.5, s0: -18.5, s1: 21.5,
-    y0: F2B, y1: F2T, thickness: 0.6, interiorSide: 1,
+    y0: F2ExtBot, y1: 20.42, thickness: 0.6, interiorSide: 1,
     faces: { negX: mats.sidingAcier, posX: mats.wallWhite },
     openings: [
       { a: -14.5, b: -8.5, yBot: 14.0, yTop: 18.8, type: 'window', cols: 2 },
@@ -822,19 +829,19 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
   // Floor 2 South Wall (Primary Spa Bath has full-height taupe porcelain tile inside! — photo 38!)
   buildWall({
     group: floor2Group, floor: 2, axis: 'z', pos: 27.5, s0: -34.0, s1: -14.5,
-    y0: F2B, y1: F2T, thickness: 0.6, interiorSide: -1,
+    y0: F2ExtBot, y1: 20.55, thickness: 0.6, interiorSide: -1,
     faces: { posX: mats.sidingAcier, negX: mats.wallWhite },
     openings: [{ a: -29.0, b: -24.0, yBot: 15.2, yTop: 18.8, type: 'window', cols: 2 }]
   });
   buildWall({
     group: floor2Group, floor: 2, axis: 'z', pos: 27.5, s0: -14.5, s1: -2.5,
-    y0: F2B, y1: F2T, thickness: 0.6, interiorSide: -1,
+    y0: F2ExtBot, y1: 20.55, thickness: 0.6, interiorSide: -1,
     faces: { posX: mats.sidingAcier, negX: mats.bathTile },
     openings: [{ a: -11.2, b: -6.2, yBot: 14.2, yTop: 18.8, type: 'window', cols: 1, noInteriorTrim: true }]
   });
   buildWall({
     group: floor2Group, floor: 2, axis: 'z', pos: 27.5, s0: -2.5, s1: 21.8,
-    y0: F2B, y1: F2T, thickness: 0.6, interiorSide: -1,
+    y0: F2ExtBot, y1: 20.55, thickness: 0.6, interiorSide: -1,
     faces: { posX: mats.sidingAcier, negX: mats.wallWhite },
     openings: [
       { a: 6.5, b: 10.0, yBot: 15.0, yTop: 18.6, type: 'window', cols: 1 },
@@ -844,20 +851,20 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
 
   buildWall({
     group: floor2Group, floor: 2, axis: 'x', pos: -18.5, s0: -27.5, s1: -11.5,
-    y0: F2B, y1: F2T, thickness: 0.6, interiorSide: 1,
+    y0: F2ExtBot, y1: 20.42, thickness: 0.6, interiorSide: 1,
     faces: { negZ: mats.sidingAcier, posZ: mats.wallWhite },
     openings: [{ a: -24.2, b: -14.2, yBot: 13.6, yTop: 19.2, type: 'window', cols: 2 }]
   });
   buildWall({
     group: floor2Group, floor: 2, axis: 'z', pos: -11.5, s0: -20.0, s1: -18.5,
-    y0: F2B, y1: F2T, thickness: 0.6, interiorSide: 1,
+    y0: F2ExtBot, y1: 21.55, thickness: 0.6, interiorSide: 1,
     faces: { negX: mats.sidingAcier, posX: mats.wallWhite }
   });
 
   // Double-Height Great Room Upper Clerestory Windows
   buildWall({
     group: floor2Group, floor: 2, axis: 'x', pos: -20.0, s0: -11.5, s1: 9.5,
-    y0: F2B, y1: F2T, thickness: 0.65, interiorSide: 1,
+    y0: F2ExtBot, y1: 21.55, thickness: 0.65, interiorSide: 1,
     faces: { negZ: mats.sidingAcier, posZ: mats.wallWhite },
     openings: [
       { a: -9.8, b: -6.2, yBot: 11.8, yTop: 19.4, type: 'window', cols: 1 },
@@ -870,13 +877,13 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
 
   buildWall({
     group: floor2Group, floor: 2, axis: 'z', pos: 9.5, s0: -34.0, s1: -20.0,
-    y0: F2B, y1: F2T, thickness: 0.6, interiorSide: 1,
+    y0: F2ExtBot, y1: 20.55, thickness: 0.6, interiorSide: 1,
     faces: { negX: mats.sidingAcier, posX: mats.wallWhite },
     openings: [{ a: -30.5, b: -27.2, yBot: 13.6, yTop: 19.2, type: 'window', cols: 1 }]
   });
   buildWall({
     group: floor2Group, floor: 2, axis: 'x', pos: -34.0, s0: 9.5, s1: 27.5,
-    y0: F2B, y1: F2T, thickness: 0.6, interiorSide: 1,
+    y0: F2ExtBot, y1: 20.55, thickness: 0.6, interiorSide: 1,
     faces: { negZ: mats.sidingAcier, posZ: mats.wallWhite },
     openings: [{ a: 13.0, b: 23.8, yBot: 13.6, yTop: 19.2, type: 'window', cols: 2 }]
   });
@@ -967,12 +974,18 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
     openings: [{ a: 9.9, b: 12.9, yBot: F2B, yTop: 19.0, type: 'door', hinge: 'a', into: -1, walnut: true }]
   });
 
-  // 2) X = 13.5 Wall: Primary Bath Door at Z = -11.7..-8.9 (100% clear of Z=-14.3..-12.2 Vanity AND Z=-6.8 Shower!) + Laundry Door (+5.6..+8.5)
+  // 2) X = 13.5 Wall: Split at Z = -2.5 so Primary Bath gets bathTile while WIC & Laundry get crisp wallWhite!
   buildWall({
-    group: floor2Group, floor: 2, axis: 'z', pos: 13.5, s0: -14.5, s1: 11.6, y0: F2B, y1: F2T, thickness: 0.45,
+    group: floor2Group, floor: 2, axis: 'z', pos: 13.5, s0: -14.5, s1: -2.5, y0: F2B, y1: F2T, thickness: 0.45,
     faces: { posX: mats.bathTile, negX: mats.wallWhite },
     openings: [
-      { a: -11.7, b: -8.9, yBot: F2B, yTop: 19.0, type: 'door', hinge: 'a', into: 1, walnut: true, openAngle: 1.35 },
+      { a: -11.7, b: -8.9, yBot: F2B, yTop: 19.0, type: 'door', hinge: 'a', into: 1, walnut: true, openAngle: 1.35 }
+    ]
+  });
+  buildWall({
+    group: floor2Group, floor: 2, axis: 'z', pos: 13.5, s0: -2.5, s1: 11.6, y0: F2B, y1: F2T, thickness: 0.45,
+    faces: { posX: mats.wallWhite, negX: mats.wallWhite },
+    openings: [
       { a: 5.6, b: 8.5, yBot: F2B, yTop: 18.8, type: 'door', hinge: 'a', into: 1 }
     ]
   });
@@ -1008,7 +1021,7 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
   });
 
   // =========================================================================
-  // 8. EXACT 3-TIER ASYMMETRIC STEPPED 4:12 HIP ROOFS (Matches photo 01!)
+  // 8. EXACT 3-TIER ASYMMETRIC STEPPED 4:12 HIP ROOFS (Matte-Black Exterior Soffits per exterior_layout.pdf!)
   // =========================================================================
   const addHipVolume = (x0, x1, z0, z1, yEave, yPeak) => {
     const geo = createHipRoofGeometry(THREE, x0, x1, z0, z1, yEave + 0.38, yPeak);
@@ -1022,11 +1035,12 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
     const d = z1 - z0;
     const cx = (x0 + x1) * 0.5;
     const cz = (z0 + z1) * 0.5;
+    // Exterior eave soffit is SW 6258 Tricorn Black (NOT white!) per exterior_layout.pdf & photos 01/04!
     addBox(roofGroup, w, 0.42, d, cx, yEave + 0.18, cz, [
       mats.tricornBlack,
       mats.tricornBlack,
       mats.roofShingle,
-      mats.ceilingWhite,
+      mats.tricornBlack,
       mats.tricornBlack,
       mats.tricornBlack
     ], false, true);
@@ -1047,12 +1061,24 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
     }
   };
 
-  // Tier 1 (Highest): Forward Left Black Fox Volume + Great Room Core (photo 01 center-left!)
+  // Tier 1 (Highest): Forward Left Grey Panel Volume + Great Room Core (photo 01 center-left!)
   addHipVolume(-14.0, 2.4, -21.6, 27.2, 21.55, 25.5);
-  // Tier 2 (Middle): Recessed Right Black Fox Volume + Right Acier Wing + Primary Suite
-  addHipVolume(-0.2, 29.2, -35.8, 25.6, 20.45, 24.6);
+  // Tier 2 (Middle): Recessed Right Grey Panel Volume + Right Acier Wing + Primary Suite
+  addHipVolume(-0.2, 29.2, -35.8, 25.6, 20.55, 24.7);
   // Tier 3 (Lower-Left): North Acier Wing over Garage Bedroom & Family Room
-  addHipVolume(-29.2, -11.2, -20.3, 23.2, 19.85, 23.7);
+  addHipVolume(-29.2, -11.2, -20.3, 23.2, 20.4, 24.0);
+
+  // Dedicated Interior-Only White Ceiling Planes strictly inside Floor 2 rooms (zero exterior overhang bleed!)
+  const addInteriorCeiling = (x0, x1, z0, z1, cy = 20.4) => {
+    addBox(roofGroup, x1 - x0, 0.07, z1 - z0, (x0 + x1) * 0.5, cy, (z0 + z1) * 0.5, mats.ceilingWhite, false, true);
+  };
+  addInteriorCeiling(-27.15, -11.5, -18.15, 21.15, 20.4);
+  addInteriorCeiling(-11.5, 9.5, -19.65, 11.6, 21.45);
+  addInteriorCeiling(-11.85, 0.6, 11.6, 25.05, 20.4);
+  addInteriorCeiling(0.6, 18.25, 11.6, 23.45, 20.4);
+  addInteriorCeiling(18.25, 27.15, 11.5, 21.45, 20.4);
+  addInteriorCeiling(9.85, 27.15, -33.65, -14.5, 20.4);
+  addInteriorCeiling(9.5, 27.15, -14.5, 11.5, 20.4);
 
   return { floor1Group, floor2Group, roofGroup };
 }

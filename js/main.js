@@ -622,17 +622,25 @@ function update3DPins() {
   const w = viewportContainer.clientWidth;
   const h = viewportContainer.clientHeight;
 
+  const isWalk = nav.mode === 'walk';
+  const camFloor = camera.position.y > 10.5 ? 2 : 1;
+
   for (const { room, el } of pinElements) {
     if (cutawayMode === 'floor1' && room.floor === 2) {
+      el.hidden = true;
+      continue;
+    }
+    if (isWalk && room.floor !== camFloor) {
       el.hidden = true;
       continue;
     }
     const lift = room.floor === 2 ? floor2Group.position.y : 0;
     _projVec.set(room.center[0], room.center[1] + lift + 1.8, room.center[2]);
     const dist = camera.position.distanceTo(_projVec);
+    const maxDist = isWalk ? 17.5 : 145;
     _projVec.project(camera);
 
-    if (_projVec.z > 1.0 || _projVec.z < -1.0 || dist > 145) {
+    if (_projVec.z > 1.0 || _projVec.z < -1.0 || dist > maxDist) {
       el.hidden = true;
       continue;
     }

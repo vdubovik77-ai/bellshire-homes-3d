@@ -40,16 +40,16 @@ export const HEIGHTS = {
 
 export const MATERIAL_SPECS = [
   {
-    category: 'Основний фасад (сайдинг)',
+    category: 'Основний фасад 2-го поверху (сайдинг)',
     product: 'James Hardie 8" Smooth Lap — SW 9170 Acier',
-    swatch: '#8e9296',
-    notes: 'Теплий сірий горизонтальний сайдинг бічних крил та східного фасаду'
+    swatch: '#acb3bc',
+    notes: 'Світло-сірий гладкий горизонтальний сайдинг крил 2-го поверху та бічних фасадів'
   },
   {
     category: 'Центральний об’єм 2-го поверху',
-    product: 'James Hardie Architectural Panels — SW 7020 Black Fox',
-    swatch: '#3c3938',
-    notes: 'Глибокий графітово-еспресо фасад з геометричним рустом'
+    product: 'James Hardie Architectural Panels — Slate Grey (SW 7020)',
+    swatch: '#525862',
+    notes: 'Темно-сірий графітовий фасад 2-го поверху з чорним рустом X-channel'
   },
   {
     category: 'Дерев’яні парапети та софіти',
@@ -274,20 +274,36 @@ export const ROOMS = [
   },
   {
     id: 'primary-bath',
-    name: 'Головна спа-ванна та Гардероб',
-    enName: 'Primary Spa Bathroom & Walk-In Closet',
+    name: 'Головна спа-ванна',
+    enName: 'Primary Spa Bathroom',
     floor: 2,
-    dims: "13' 2\" × 13' 5\" (+ гардероб 13'11\"×7'6\")",
+    dims: "13' 2\" × 13' 5\"",
     dimsMetric: '4.01 × 4.09 м',
-    area: '281 sq.ft. / 26.1 м²',
+    area: '177 sq.ft. / 16.4 м²',
     center: [20.5, 16.8, -9.2],
-    bounds: { x0: 11.0, x1: 27.5, z0: -14.5, z1: 5.0 },
+    bounds: { x0: 13.5, x1: 27.5, z0: -14.5, z1: -2.5 },
     camPos: [16.2, 16.85, -8.8],
     camTarget: [23.2, 15.8, -11.5],
     photo: 'assets/photos/40-primary-suite.jpg',
     photoAlt: 'Головна ванна з двома овальними LED-дзеркалами, горіховими шафами та окремостоячою ванною',
     photoDay: 'assets/photos/38-upper-bath.jpg',
     description: 'Оздоблення великоформатним сіро-тауповим керамогранітом до стелі: дві високі горіхові пенали-вежі, ширяюча подвійна тумба з теплою LED-підсвіткою знизу, два овальні LED-дзеркала на рельєфній плитці, каскадний підвіс та окремостояча ванна біля квадратного вікна.'
+  },
+  {
+    id: 'primary-closet',
+    name: 'Гардеробна 2-го поверху (WIC)',
+    enName: 'Primary Walk-In Closet & Laundry Pass-Through',
+    floor: 2,
+    dims: "13' 11\" × 7' 6\" (+ пральня 13'11\"×6'4\")",
+    dimsMetric: '4.24 × 2.29 м',
+    area: '104 sq.ft. / 9.7 м²',
+    center: [20.3, 16.8, 1.25],
+    bounds: { x0: 13.5, x1: 27.5, z0: -2.5, z1: 5.0 },
+    camPos: [21.4, 16.85, 3.2],
+    camTarget: [15.0, 15.6, 0.8],
+    photo: 'assets/floorplans/floor2.png',
+    photoAlt: 'План П-подібної гардеробної 2-го поверху з наскрізним проходом у пральню',
+    description: 'Дві П-подібні відкриті гардеробні системи (за кресленням Sheet A8 — R&S): білі модульні секції, двоярусні та довгі чорні штанги з вішаками й одягом, вбудовані комоди з горіховими фасадами, кварцова стільниця, дзеркало з вертикальною LED-підсвіткою, полиці для взуття та прямий прохід у пральню.'
   },
   {
     id: 'family-room',
