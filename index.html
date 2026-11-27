@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>218 109th Ave SE — Ультрареалістичний 3D-макет будинку | Bellshire Homes</title>
+  <meta
+    name="description"
+    content="Інтерактивний ультрареалістичний 3D-макет будинку Bellshire Homes (218 109th Ave SE, Bellevue, WA · 358 м²): прогулянка мишкою ззовні та всередині, скляні сходи, шеф-кухня, 5 спалень та розрізи поверхів."
+  >
+  <meta name="theme-color" content="#151922">
+  <link rel="canonical" href="https://vdubovik77-ai.github.io/bellshire-homes-3d/">
+
+  <!-- Open Graph / Telegram / WhatsApp / Viber / iMessage Rich Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bellshire Homes 3D">
+  <meta property="og:url" content="https://vdubovik77-ai.github.io/bellshire-homes-3d/">
+  <meta property="og:title" content="Bellshire Homes — 218 109th Ave SE | Інтерактивний 3D-макет 4K">
+  <meta
+    property="og:description"
+    content="Прогуляйтесь мишкою по двору та всіх кімнатах будинку 358 м² у Bellevue, WA: двосвітна вітальня, скляні сходи з LED, шеф-кухня, спа-ванна та розрізи поверхів."
+  >
+  <meta property="og:image" content="https://vdubovik77-ai.github.io/bellshire-homes-3d/assets/photos/01-front-exterior.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1280">
+  <meta property="og:image:alt" content="Сутінковий головний фасад будинку 218 109th Ave SE у Bellevue, WA">
+
+  <!-- Twitter / X Large Image Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bellshire Homes — 218 109th Ave SE | Інтерактивний 3D-макет 4K">
+  <meta
+    name="twitter:description"
+    content="Інтерактивний 3D-макет будинку 358 м² у Bellevue, WA з вільним переміщенням мишкою ззовні та всередині."
+  >
+  <meta name="twitter:image" content="https://vdubovik77-ai.github.io/bellshire-homes-3d/assets/photos/01-front-exterior.jpg">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-block">
+        <h1>Bellshire Homes — <span lang="en">218 109th Ave SE</span></h1>
+        <span class="brand-meta">Bellevue, WA · 358 м² (3,855 sq.ft.) · Ультрареалістичний 3D-макет 4K PBR</span>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="quick-enter-btn" class="action-btn primary-cta">
+          Увійти в дім (Мишкою)
+        </button>
+        <button type="button" id="share-page-btn" class="action-btn">
+          Поділитися
+        </button>
+        <a
+          href="https://my.matterport.com/show/?m=fCu7X7Yp5bg&play=1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="action-link"
+        >
+          Matterport 360° ↗
+        </a>
+        <button
+          type="button"
+          id="toggle-sidebar-btn"
+          class="action-btn"
+          aria-expanded="true"
+          aria-controls="inspector-panel"
+        >
+          Інспектор
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace-grid">
+      <main id="viewport-container" class="viewport-stage" data-spotlight="off">
+        <canvas id="viewport-canvas" aria-label="Інтерактивний ультрареалістичний 3D-макет будинку 218 109th Ave SE"></canvas>
+
+        <!-- Optional Real Photo Comparison Spotlight Lens -->
+        <div id="photo-compare-layer" class="reveal-layer" hidden aria-hidden="true">
+          <img
+            id="photo-compare-img"
+            src="assets/photos/01-front-exterior.jpg"
+            alt=""
+            width="1440"
+            height="960"
+            fetchpriority="low"
+          >
+        </div>
+
+        <!-- Accessible Single-Tab-Stop 3D Architectural Toolbar -->
+        <div
+          id="scene-toolbar"
+          class="floating-toolbar"
+          role="toolbar"
+          focusgroup="toolbar wrap"
+          aria-label="Керування 3D-макетом, роздільною здатністю та освітленням"
+          aria-controls="viewport-canvas"
+        >
+          <div id="nav-mode-group" class="toolbar-group" role="group" aria-label="Режим навігації мишкою">
+            <button type="button" class="tool-btn" data-val="orbit" aria-pressed="true" title="Огляд будинку ззовні та зверху">
+              Орбіта
+            </button>
+            <button type="button" class="tool-btn" data-val="walk" aria-pressed="false" title="Прогулянка мишкою всередині та ззовні">
+              Прогулянка мишкою
+            </button>
+          </div>
+
+          <span class="toolbar-sep" role="separator" aria-orientation="vertical"></span>
+
+          <div id="cutaway-group" class="toolbar-group" role="group" aria-label="Поверхи та переріз">
+            <button type="button" class="tool-btn" data-val="full" aria-pressed="true" title="Повний будинок із дахом">
+              Увесь дім
+            </button>
+            <button type="button" class="tool-btn" data-val="dollhouse" aria-pressed="false" title="Зняти дах для огляду 2-го поверху">
+              Без даху
+            </button>
+            <button type="button" class="tool-btn" data-val="floor1" aria-pressed="false" title="Показати тільки 1-й поверх">
+              1-й поверх
+            </button>
+            <button type="button" class="tool-btn" data-val="exploded" aria-pressed="false" title="Рознести поверхи по вертикалі">
+              Вибух-схема
+            </button>
+          </div>
+
+          <span class="toolbar-sep" role="separator" aria-orientation="vertical"></span>
+
+          <div id="lighting-group" class="toolbar-group" role="group" aria-label="Час доби">
+            <button type="button" class="tool-btn" data-val="twilight" aria-pressed="true" title="Тихоокеанські сутінки">
+              Сутінки
+            </button>
+            <button type="button" class="tool-btn" data-val="day" aria-pressed="false" title="Сонячний день">
+              День
+            </button>
+            <button type="button" class="tool-btn" data-val="sunset" aria-pressed="false" title="Золотий захід сонця">
+              Захід
+            </button>
+          </div>
+
+          <span class="toolbar-sep" role="separator" aria-orientation="vertical"></span>
+
+          <div id="quality-group" class="toolbar-group" role="group" aria-label="Роздільна здатність рендеру">
+            <button type="button" class="tool-btn" data-val="ultra" aria-pressed="true" title="Нативна Retina 4K + 4× MSAA + площинні відблиски">
+              Ультра 4K
+            </button>
+            <button type="button" class="tool-btn" data-val="standard" aria-pressed="false" title="Полегшений режим для ноутбуків">
+              Стандарт HD
+            </button>
+          </div>
+
+          <span class="toolbar-sep" role="separator" aria-orientation="vertical"></span>
+
+          <div class="toolbar-group" role="group" aria-label="Елементи сцени">
+            <button type="button" id="toggle-lights-btn" class="tool-btn" aria-pressed="true" title="Архітектурне LED-освітлення">
+              Світло
+            </button>
+            <button type="button" id="toggle-waypoints-btn" class="tool-btn" aria-pressed="true" title="Кільця переміщення мишкою на підлозі">
+              Кільця ◯
+            </button>
+            <button type="button" id="toggle-pins-btn" class="tool-btn" aria-pressed="true" title="Назви кімнат у 3D">
+              Маркери
+            </button>
+            <button type="button" id="reset-view-btn" class="tool-btn" title="Повернутися до головного фасаду">
+              Скинути
+            </button>
+          </div>
+        </div>
+
+        <div id="pin-overlay" class="pin-overlay"></div>
+
+        <p id="walk-controls-pill" class="walk-hint-pill">
+          Миша: Клікніть будь-яке кільце ◯ на підлозі (або двічі клікніть), щоб увійти · Тягнути = Огляд · Коліщатко = Зум/Крок
+        </p>
+
+        <!-- On-Screen Mouse Navigation Pad -->
+        <div id="mouse-nav-pad" class="mouse-nav-pad" role="group" aria-label="Пульт руху мишкою">
+          <button type="button" class="pad-btn" data-pad="turnLeft" aria-label="Повернути ліворуч" title="Утримуйте для повороту ліворуч">
+            ⟲
+          </button>
+          <button type="button" class="pad-btn pad-primary" data-pad="fwd" aria-label="Йти вперед" title="Утримуйте для руху вперед">
+            ▲ Вперед
+          </button>
+          <button type="button" class="pad-btn" data-pad="back" aria-label="Йти назад" title="Утримуйте для руху назад">
+            ▼ Назад
+          </button>
+          <button type="button" class="pad-btn" data-pad="turnRight" aria-label="Повернути праворуч" title="Утримуйте для повороту праворуч">
+            ⟳
+          </button>
+          <button type="button" class="pad-btn" data-pad="floor1" title="Перейти у вітальню 1-го поверху">
+            1 пов.
+          </button>
+          <button type="button" class="pad-btn" data-pad="floor2" title="Піднятися на скляний міст 2-го поверху">
+            2 пов.
+          </button>
+          <button type="button" class="pad-btn" data-pad="outside" title="Вийти до головного фасаду">
+            Ззовні
+          </button>
+        </div>
+
+        <!-- Interactive 2D Matterport Floorplan Minimap -->
+        <div id="shared-minimap-card" class="minimap-card">
+          <div class="minimap-header">
+            <div class="minimap-tabs" role="group" aria-label="Поверх на міні-плані">
+              <button type="button" class="minimap-tab-btn" data-floor="1" aria-pressed="true">1 пов.</button>
+              <button type="button" class="minimap-tab-btn" data-floor="2" aria-pressed="false">2 пов.</button>
+            </div>
+            <button type="button" id="open-floorplan-btn" class="minimap-expand-btn" title="Відкрити повне креслення поверху">
+              План ⤢
+            </button>
+          </div>
+          <canvas
+            id="minimap-canvas"
+            width="464"
+            height="390"
+            aria-label="Інтерактивний план поверху: клікніть мишкою у будь-яку точку для переміщення 3D-камери"
+          ></canvas>
+          <p class="minimap-caption">Клік мишкою по плану = перехід у 3D</p>
+        </div>
+      </main>
+
+      <aside id="inspector-panel" class="inspector-aside" data-collapsed="false" aria-label="Інспектор кімнат та специфікацій">
+        <section class="inspector-card" aria-labelledby="inspector-room-name">
+          <h2 id="inspector-room-name">Головний фасад (Захід)</h2>
+          <p id="inspector-room-en" class="room-en-sub" lang="en">Front Elevation (West — 109th Ave SE)</p>
+
+          <button
+            type="button"
+            id="inspector-photo-btn"
+            class="room-photo-trigger"
+            aria-label="Відкрити еталонне фото цієї зони для порівняння"
+          >
+            <img
+              id="inspector-photo"
+              src="assets/photos/01-front-exterior.jpg"
+              alt="Сутінковий вигляд головного західного фасаду 218 109th Ave SE"
+              width="600"
+              height="400"
+              fetchpriority="high"
+            >
+            <span class="photo-zoom-badge">Еталонне фото ⤢</span>
+          </button>
+
+          <div id="compare-row-wrap" class="compare-row">
+            <button
+              type="button"
+              id="compare-spotlight-btn"
+              class="action-btn"
+              aria-pressed="false"
+            >
+              Лупа порівняння з реальним фото
+            </button>
+          </div>
+
+          <dl class="room-metrics">
+            <div class="metric-box">
+              <dt>Розміри за планом</dt>
+              <dd id="inspector-dims">60'-0" ширина</dd>
+            </div>
+            <div class="metric-box">
+              <dt>Площа / Зона</dt>
+              <dd id="inspector-area">Фасад + ділянка</dd>
+            </div>
+          </dl>
+
+          <p id="inspector-desc" class="room-desc"></p>
+        </section>
+
+        <section class="inspector-card" aria-labelledby="rooms-heading">
+          <h2 id="rooms-heading" class="section-heading">Локації (Клік = 3D-перехід)</h2>
+          <ul id="room-list" class="room-list" role="list"></ul>
+
+          <div id="webgl-settings-wrap">
+            <div class="settings-row">
+              <label for="fov-slider">Кут огляду камери (<span id="fov-value">55°</span>)</label>
+              <input type="range" id="fov-slider" min="40" max="85" value="55">
+            </div>
+            <div class="settings-row">
+              <label for="noclip-checkbox" class="checkbox-label">
+                <input type="checkbox" id="noclip-checkbox">
+                <span>Вільний прохід крізь стіни (<span lang="en">No-Clip</span>)</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <details class="disclosure-block">
+          <summary>Специфікація матеріалів (LH Design)</summary>
+          <div class="disclosure-content">
+            <ul id="specs-list" class="specs-list" role="list"></ul>
+          </div>
+        </details>
+
+        <details class="disclosure-block">
+          <summary>Креслення та фотоархів (20)</summary>
+          <div class="disclosure-content">
+            <div id="gallery-grid" class="gallery-grid"></div>
+          </div>
+        </details>
+      </aside>
+    </div>
+  </div>
+
+  <p id="live-status" role="status" aria-live="polite" class="visually-hidden"></p>
+
+  <dialog id="share-dialog" class="share-dialog" closedby="any" aria-labelledby="share-dialog-title">
+    <form method="dialog" class="dialog-header">
+      <h1 id="share-dialog-title">Поділитися 3D-макетом будинку</h1>
+      <button type="submit" value="close" class="action-btn">Закрити (Esc)</button>
+    </form>
+    <div class="share-body">
+      <p class="share-lead">
+        Будь-хто за цим посиланням відкриє інтерактивний 3D-макет <strong>218 109th Ave SE</strong> онлайн у браузері на комп’ютері або смартфоні:
+      </p>
+
+      <div class="share-input-row">
+        <label for="share-url-input" class="visually-hidden">Посилання для поширення</label>
+        <input
+          type="url"
+          id="share-url-input"
+          class="share-url-input"
+          value="https://vdubovik77-ai.github.io/bellshire-homes-3d/"
+          readonly
+          autofocus
+        >
+        <span class="copy-wrap">
+          <button
+            type="button"
+            class="action-btn primary-cta copy-button"
+            command="--copy"
+            commandfor="share-url-input"
+          >
+            <span class="copy-icon" aria-hidden="true"></span>
+            <span>Копіювати</span>
+          </button>
+          <span class="copy-tip" role="status"></span>
+        </span>
+      </div>
+
+      <label for="share-deeplink-checkbox" class="checkbox-label share-checkbox">
+        <input type="checkbox" id="share-deeplink-checkbox" checked>
+        <span>Відкрити одразу у поточній локації та часі доби (<strong id="share-room-badge">Головний фасад</strong>)</span>
+      </label>
+
+      <div class="share-channels">
+        <button type="button" id="native-share-btn" class="action-btn" hidden>
+          Системне меню «Поділитися…»
+        </button>
+        <a id="share-tg-link" class="action-link" target="_blank" rel="noopener noreferrer" href="https://t.me/share/url">
+          Telegram ↗
+        </a>
+        <a id="share-wa-link" class="action-link" target="_blank" rel="noopener noreferrer" href="https://wa.me/">
+          WhatsApp ↗
+        </a>
+        <a id="share-mail-link" class="action-link" href="mailto:">
+          Email ✉
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="media-dialog" closedby="any" aria-labelledby="media-dialog-title">
+    <form method="dialog" class="dialog-header">
+      <h1 id="media-dialog-title">Перегляд креслення та еталонного фото</h1>
+      <button type="submit" value="close" class="action-btn" autofocus>Закрити (Esc)</button>
+    </form>
+    <div class="dialog-body">
+      <img
+        id="media-dialog-img"
+        src="assets/photos/01-front-exterior.jpg"
+        alt="Збільшене зображення"
+        width="1440"
+        height="960"
+        fetchpriority="low"
+      >
+    </div>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

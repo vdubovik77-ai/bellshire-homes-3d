@@ -1,0 +1,435 @@
+// Canonical architectural dataset for Bellshire Homes — 218 109th Ave SE, Bellevue, WA
+// Coordinate system: 1 unit = 1 foot (0.3048 m)
+//   X: North (-30) -> South (+30)   [Left -> Right when facing Front/West facade]
+//   Y: Elevation above Floor 1 finished floor (Floor 1 = 0..10.0', Floor 2 = 11.4..20.4'/21.4')
+//   Z: East/Backyard (-35) -> West/Street (+27.5) [Top -> Bottom on Matterport floorplans]
+
+export const PROPERTY_INFO = {
+  title: 'Bellshire Homes — 218 109th Ave SE',
+  location: 'Bellevue, WA 98004',
+  totalSqFt: 3855,
+  totalSqM: 358.1,
+  floor1SqFt: 1935,
+  floor2SqFt: 1920,
+  garageSqFt: 412,
+  patioSqFt: 254,
+  verandaSqFt: 50,
+  bedrooms: 5,
+  bathrooms: '4.5',
+  lotDimensions: "60'-0\" × 54'-6\" (корпус)",
+  matterportUrl: 'https://my.matterport.com/show/?m=fCu7X7Yp5bg&',
+  floorplans: {
+    floor1: 'assets/floorplans/floor1.png',
+    floor2: 'assets/floorplans/floor2.png',
+    combined: 'assets/floorplans/floorplans_combined.png'
+  }
+};
+
+export const HEIGHTS = {
+  f1Floor: 0.0,
+  f1Ceiling: 10.0,
+  joistDepth: 1.4,
+  f2Floor: 11.4,
+  f2Ceiling: 20.4,
+  primaryCeiling: 21.4,
+  parapetTop: 12.6,
+  roofEave: 20.6,
+  roofRidgeMain: 25.4,
+  eyeHeight: 5.45
+};
+
+export const MATERIAL_SPECS = [
+  {
+    category: 'Основний фасад (сайдинг)',
+    product: 'James Hardie 8" Smooth Lap — SW 9170 Acier',
+    swatch: '#8e9296',
+    notes: 'Теплий сірий горизонтальний сайдинг бічних крил та східного фасаду'
+  },
+  {
+    category: 'Центральний об’єм 2-го поверху',
+    product: 'James Hardie Architectural Panels — SW 7020 Black Fox',
+    swatch: '#3c3938',
+    notes: 'Глибокий графітово-еспресо фасад з геометричним рустом'
+  },
+  {
+    category: 'Дерев’яні парапети та софіти',
+    product: 'Resysta 6" Deco Vertical — C29 Dark Taupe',
+    swatch: '#7b5b43',
+    notes: 'Вертикальні ламелі парапетів гаража й їдальні, підшивка веранди та патіо'
+  },
+  {
+    category: 'Кам’яні пілони та вуличний камін',
+    product: 'Norstone Planc — Platinum Lavastone',
+    swatch: '#bcbab3',
+    notes: 'Лінійний платиново-сірий камінь з вертикальними бра та каміном на патіо'
+  },
+  {
+    category: 'Скляні балюстради та віконні рами',
+    product: 'Tempered Glass + SW 6258 Tricorn Black Steel',
+    swatch: '#1c1e21',
+    notes: 'Гартоване скло сходів і мосту на чорних стійках з точковим кріпленням; панорамні чорні вікна'
+  },
+  {
+    category: 'Гаражні ворота',
+    product: 'Hormann NWD Modern Tech 3550 Black Satin',
+    swatch: '#d9be8a',
+    notes: 'Чорна рама 3×5 секцій із матовим склом та теплим внутрішнім підсвічуванням'
+  },
+  {
+    category: 'Інтер’єрне дерево та паркет',
+    product: 'American Natural Walnut + Satin White Oak',
+    swatch: '#72492f',
+    notes: 'Горіхові фасади кухні, острова та ванних веж; широка дубова дошка з напівматовим лаком'
+  },
+  {
+    category: 'Кварц та керамограніт',
+    product: 'Calacatta Veined Quartz + Taupe Porcelain Slab',
+    swatch: '#f1efeb',
+    notes: 'Кварцові стільниці, обідній стіл-водоспад та великоформатний керамограніт каміна й спа-ванни'
+  }
+];
+
+export const ROOMS = [
+  {
+    id: 'ext-front',
+    name: 'Головний фасад (Захід)',
+    enName: 'Front Elevation (West — 109th Ave SE)',
+    floor: 0,
+    dims: "60'-0\" ширина фасаду",
+    dimsMetric: '18.3 м ширина',
+    area: 'Фасад + ділянка',
+    center: [-1, 6, 36],
+    bounds: { x0: -38, x1: 38, z0: 27.5, z1: 75 },
+    camPos: [-4.5, 11.8, 64],
+    camTarget: [0.5, 9.2, 12],
+    photo: 'assets/photos/01-front-exterior.jpg',
+    photoAlt: 'Сутінковий вигляд головного західного фасаду 218 109th Ave SE',
+    photoDay: 'assets/photos/02-exterior.jpg',
+    description: 'Фірмовий західний фасад Bellshire Homes: панелі Black Fox з рустом, ламелі Resysta Dark Taupe, пілони Platinum Lavastone з лінійними LED-бра, підсвічені ворота №218, вологе віддзеркалення на бетонному заїзді та підпірна стінка з підсвіткою.'
+  },
+  {
+    id: 'veranda-entry',
+    name: 'Веранда та Передпокій',
+    enName: 'Veranda, Entry Foyer & Glass Staircase',
+    floor: 1,
+    dims: "10' 0\" × 9' 2\" (+ веранда 50 sq.ft.)",
+    dimsMetric: '3.05 × 2.79 м',
+    area: '92 sq.ft. / 8.5 м²',
+    center: [10.8, 5.0, 17.5],
+    bounds: { x0: 6.0, x1: 16.0, z0: 12.5, z1: 27.0 },
+    camPos: [9.5, 5.45, 20.5],
+    camTarget: [1.5, 5.2, 8.0],
+    photo: 'assets/photos/06-office-entry.jpg',
+    photoAlt: 'Передпокій, горіхові вхідні двері та скляна огорожа сходів із підсвіткою сходинок',
+    photoDay: 'assets/photos/05-entry.jpg',
+    description: 'Критий вхід із горіховими дверима 42"×96" та бічними вітражами, подвійною кільцевою LED-люстрою, авторським живописом та видом на дубові сходи зі скляною балюстрадою й підсвіткою кожної сходинки.'
+  },
+  {
+    id: 'dining',
+    name: 'Парадна їдальня',
+    enName: 'Formal Dining Room',
+    floor: 1,
+    dims: "13' 11\" × 14' 4\"",
+    dimsMetric: '4.24 × 4.37 м',
+    area: '200 sq.ft. / 18.6 м²',
+    center: [23.0, 5.0, 19.8],
+    bounds: { x0: 16.0, x1: 30.0, z0: 12.5, z1: 27.0 },
+    camPos: [17.4, 5.45, 15.0],
+    camTarget: [24.6, 5.1, 22.4],
+    photo: 'assets/photos/12-living-kitchen.jpg',
+    photoAlt: 'Парадна їдальня з геометричними шпалерами, люстрою та кутовими вікнами',
+    description: 'Акцентні геометричні текстурні шпалери, дворівнева ніша стелі з теплою контурною LED-підсвіткою, лінійна люстра з матовими дисками-сферами, кутові панорамні вікна в білих лиштвах та прохід через Butler’s Pantry.'
+  },
+  {
+    id: 'office',
+    name: 'Кабінет / Офіс',
+    enName: 'Main-Floor Office / Den',
+    floor: 1,
+    dims: "13' 1\" × 10' 11\"",
+    dimsMetric: '3.99 × 3.33 м',
+    area: '143 sq.ft. / 13.3 м²',
+    center: [-0.8, 5.0, 20.5],
+    bounds: { x0: -7.5, x1: 6.0, z0: 15.0, z1: 26.5 },
+    camPos: [4.2, 5.45, 16.8],
+    camTarget: [-2.5, 4.9, 22.5],
+    photo: 'assets/photos/02-exterior.jpg',
+    photoAlt: 'Вікна кабінету на першому поверсі поруч із головним входом',
+    description: 'Світлий робочий кабінет біля головного входу з великим вікном і верхньою фрамугою на західний фасад, столом із натурального горіха, кріслом та бібліотечною консоллю.'
+  },
+  {
+    id: 'great-room',
+    name: 'Двосвітна вітальня',
+    enName: 'Double-Height Great Room',
+    floor: 1,
+    dims: "25' 11\" × 30' 11\" (стеля 20.4')",
+    dimsMetric: '7.90 × 9.42 м (висота 6.2 м)',
+    area: '580 sq.ft. / 53.9 м²',
+    center: [-1.5, 5.5, -9.8],
+    bounds: { x0: -11.5, x1: 10.5, z0: -20.0, z1: 4.5 },
+    camPos: [4.8, 5.45, -1.2],
+    camTarget: [-4.2, 6.8, -13.5],
+    photo: 'assets/photos/18-interior.jpg',
+    photoAlt: 'Двосвітна вітальня з 3-кільцевою люстрою, радіусними диванами букле та каміном',
+    photoDay: 'assets/photos/09-greatroom-stairs.jpg',
+    description: 'Двосвітний простір висотою 6.2 м: 8 панорамних вікон (2×4), камін у сірому керамограніті з синім кристалічним жаром і ТВ, горіхові стелажі з LED-полицями, два плавно вигнуті дивани букле на пухнастому килимі та трикільцева люстра під скляним мостом.'
+  },
+  {
+    id: 'kitchen',
+    name: 'Шеф-кухня та Сніданкова зона',
+    enName: "Chef's Kitchen & Waterfall Nook",
+    floor: 1,
+    dims: "17' 10\" × 19' 5\"",
+    dimsMetric: '5.44 × 5.92 м',
+    area: '346 sq.ft. / 32.1 м²',
+    center: [19.2, 5.0, -9.5],
+    bounds: { x0: 10.5, x1: 30.0, z0: -20.0, z1: 3.5 },
+    camPos: [11.2, 5.45, -15.2],
+    camTarget: [21.5, 5.1, -3.5],
+    photo: 'assets/photos/20-interior.jpg',
+    photoAlt: 'Шеф-кухня з горіховим островом, сервірованим мармуровим столом та вітринами',
+    photoDay: 'assets/photos/22-interior.jpg',
+    description: 'Фасади й острів із вертикального горіха з чорними профілями Gola, кварцова стільниця Calacatta, 6-конфоркова плита, вбудований холодильник, 4-дверна скляна вітрина з підсвіткою, винна шафа та мармуровий стіл-водоспад на 6 персон під 3 підвісами.'
+  },
+  {
+    id: 'guest-suite',
+    name: 'Гостьова спальня (1-й поверх)',
+    enName: 'Main-Floor Guest Suite & Bath',
+    floor: 1,
+    dims: "12' 4\" × 16' 10\" (+ санвузол 5'2\"×10'0\")",
+    dimsMetric: '3.76 × 5.13 м',
+    area: '260 sq.ft. / 24.2 м²',
+    center: [-18.0, 5.0, -10.0],
+    bounds: { x0: -30.0, x1: -11.5, z0: -18.5, z1: 1.5 },
+    camPos: [-19.5, 5.45, -3.5],
+    camTarget: [-15.2, 4.8, -13.5],
+    photo: 'assets/photos/26-primary-bed.jpg',
+    photoAlt: 'Гостьова спальня першого поверху з текстурною стіною grasscloth та видом у сад',
+    description: 'Гостьова сьют-спальня на першому поверсі з текстурною стіною grasscloth, м’яким сірим узголів’ям, приліжковими лампами, вікном на терасований сад та власною ванною з душовою кабіною.'
+  },
+  {
+    id: 'garage',
+    name: 'Гараж на 2 авто + Mudroom',
+    enName: '2-Car Garage & Mudroom',
+    floor: 1,
+    dims: "22' 6\" × 19' 4\"",
+    dimsMetric: '6.86 × 5.89 м',
+    area: '412 sq.ft. / 38.3 м²',
+    center: [-18.8, 5.0, 17.5],
+    bounds: { x0: -30.0, x1: -7.5, z0: 1.5, z1: 27.5 },
+    camPos: [-11.5, 5.45, 11.2],
+    camTarget: [-21.5, 4.6, 22.0],
+    photo: 'assets/photos/01-front-exterior.jpg',
+    photoAlt: 'Гаражні ворота Hormann із матовим склом на головному фасаді',
+    description: 'Просторий гараж на 2 автомобілі з секційними воротами Hormann Black Satin (матове скло 3×5 секцій), епоксидною підлогою, EV-станцією та перехідною зоною Mudroom.'
+  },
+  {
+    id: 'patio',
+    name: 'Крите патіо з каміном',
+    enName: 'Covered Rear Patio & Outdoor Fireplace',
+    floor: 1,
+    dims: "18' 6\" × 14' 0\"",
+    dimsMetric: '5.64 × 4.27 м',
+    area: '254 sq.ft. / 23.6 м²',
+    center: [17.5, 5.0, -27.2],
+    bounds: { x0: 8.5, x1: 27.5, z0: -35.0, z1: -20.0 },
+    camPos: [12.0, 5.45, -30.5],
+    camTarget: [23.2, 5.0, -25.5],
+    photo: 'assets/photos/25-stairs-bridge.jpg',
+    photoAlt: 'Крите патіо з кам’яним каміном, дерев’яним софітом та розсувними дверима кухні',
+    photoDay: 'assets/photos/24-interior.jpg',
+    description: 'Лаунж-тераса під консоллю головної спальні: дерев’яний софіт Resysta з точковими світильниками й ІЧ-обігрівачем, камін Platinum Lavastone на повну висоту, плетені меблі на килимі з шевроном та 4-секційні розсувні двері до кухні.'
+  },
+  {
+    id: 'bridge',
+    name: 'Скляний міст 2-го поверху',
+    enName: '2nd-Floor Glass Bridge & Atrium Overlook',
+    floor: 2,
+    dims: "22' 3\" × 20' 2\"",
+    dimsMetric: '6.78 × 6.15 м',
+    area: '295 sq.ft. / 27.4 м²',
+    center: [-1.5, 16.8, 3.0],
+    bounds: { x0: -14.5, x1: 11.0, z0: 0.8, z1: 12.5 },
+    camPos: [-6.5, 16.85, 3.0],
+    camTarget: [-1.5, 12.2, -13.0],
+    photo: 'assets/photos/09-greatroom-stairs.jpg',
+    photoAlt: 'Скляна балюстрада мосту другого поверху над двосвітною вітальнею',
+    description: 'Відкритий міст-галерея з прозорою скляною балюстрадою на чорних стійках і дубовому цоколі, що відкриває панорамний огляд на трикільцеву люстру, вітраж 2×4 та камін двосвітної вітальні.'
+  },
+  {
+    id: 'primary-bedroom',
+    name: 'Головна спальня (Primary)',
+    enName: 'Primary Bedroom Suite',
+    floor: 2,
+    dims: "17' 5\" × 20' 8\" (стеля 10')",
+    dimsMetric: '5.31 × 6.30 м',
+    area: '360 sq.ft. / 33.4 м²',
+    center: [18.5, 16.8, -24.0],
+    bounds: { x0: 9.5, x1: 27.5, z0: -34.0, z1: -14.5 },
+    camPos: [12.8, 16.85, -17.5],
+    camTarget: [21.5, 15.8, -26.5],
+    photo: 'assets/photos/48-aerial-roof.jpg',
+    photoAlt: 'Головна спальня з рельєфними шпалерами, дизайнерською люстрою-короною та дубовою підлогою',
+    photoDay: 'assets/photos/49-aerial-lot.jpg',
+    description: 'Хазяйська спальня висотою 10 футів над патіо: дубовий паркет із білим килимом, рельєфні ботанічні шпалери за ліжком king-size, рифлені тумби, чорно-золота кільцева LED-люстра та авторське панно.'
+  },
+  {
+    id: 'primary-bath',
+    name: 'Головна спа-ванна та Гардероб',
+    enName: 'Primary Spa Bathroom & Walk-In Closet',
+    floor: 2,
+    dims: "13' 2\" × 13' 5\" (+ гардероб 13'11\"×7'6\")",
+    dimsMetric: '4.01 × 4.09 м',
+    area: '281 sq.ft. / 26.1 м²',
+    center: [20.5, 16.8, -9.2],
+    bounds: { x0: 11.0, x1: 27.5, z0: -14.5, z1: 5.0 },
+    camPos: [16.2, 16.85, -8.8],
+    camTarget: [23.2, 15.8, -11.5],
+    photo: 'assets/photos/40-primary-suite.jpg',
+    photoAlt: 'Головна ванна з двома овальними LED-дзеркалами, горіховими шафами та окремостоячою ванною',
+    photoDay: 'assets/photos/38-upper-bath.jpg',
+    description: 'Оздоблення великоформатним сіро-тауповим керамогранітом до стелі: дві високі горіхові пенали-вежі, ширяюча подвійна тумба з теплою LED-підсвіткою знизу, два овальні LED-дзеркала на рельєфній плитці, каскадний підвіс та окремостояча ванна біля квадратного вікна.'
+  },
+  {
+    id: 'family-room',
+    name: 'Сімейна кімната / Bonus Room',
+    enName: 'Upper Family / Media Lounge',
+    floor: 2,
+    dims: "16' 1\" × 21' 1\"",
+    dimsMetric: '4.90 × 6.43 м',
+    area: '339 sq.ft. / 31.5 м²',
+    center: [-19.5, 16.8, -7.8],
+    bounds: { x0: -27.5, x1: -11.5, z0: -18.5, z1: 3.0 },
+    camPos: [-14.2, 16.85, -0.8],
+    camTarget: [-21.5, 15.6, -13.0],
+    photo: 'assets/photos/35-upper-suite.jpg',
+    photoAlt: 'Сімейна медіа-кімната на 2-му поверсі з чорним шкіряним диваном, фікусом та ТВ',
+    description: 'Простора медіа-вітальня 2-го поверху: кутовий чорний шкіряний диван, дворівневий скляний журнальний столик, фікус лірата біля панорамних вікон на хвойний гай, великий Frame ТВ та міні-бар.'
+  },
+  {
+    id: 'bedroom-4',
+    name: 'Спальня 2 (Південно-західна з ванною)',
+    enName: 'Front-Right En-Suite Bedroom',
+    floor: 2,
+    dims: "14' 2\" × 12' 4\" (+ ванна 5'2\"×9'9\")",
+    dimsMetric: '4.32 × 3.76 м',
+    area: '225 sq.ft. / 20.9 м²',
+    center: [10.0, 16.8, 18.0],
+    bounds: { x0: 0.6, x1: 27.5, z0: 11.5, z1: 23.8 },
+    camPos: [5.2, 16.85, 14.2],
+    camTarget: [13.0, 15.8, 21.0],
+    photo: 'assets/photos/30-upper.jpg',
+    photoAlt: 'Південно-західна спальня з панорамними вікнами, монстерою та власною ванною',
+    photoDay: 'assets/photos/31-upper-master.jpg',
+    description: 'Фронтальна спальня з власною ванною кімнатою (скляна душова на чорній штанзі, горіхова тумба), широким двосекційним вікном та гардеробною.'
+  },
+  {
+    id: 'bedroom-3',
+    name: 'Спальня 3 (Центральна фасадна)',
+    enName: 'Front-Center Bedroom',
+    floor: 2,
+    dims: "11' 8\" × 11' 6\"",
+    dimsMetric: '3.56 × 3.51 м',
+    area: '134 sq.ft. / 12.5 м²',
+    center: [-5.8, 16.8, 18.8],
+    bounds: { x0: -12.2, x1: 0.6, z0: 12.0, z1: 25.4 },
+    camPos: [-1.4, 16.85, 14.2],
+    camTarget: [-7.5, 15.8, 21.8],
+    photo: 'assets/photos/28-primary-bath.jpg',
+    photoAlt: 'Світла спальня другого поверху з фрамужним вікном, білим узголів’ям та пухнастою банкеткою',
+    description: 'Затишна спальня у центральному об’ємі Black Fox із білим вертикально стьобаним узголів’ям, диптихом синьо-золотих картин, пухнастою банкеткою та фрамужним вікном.'
+  },
+  {
+    id: 'bedroom-2',
+    name: 'Спальня 4 (Північно-західна кутова)',
+    enName: 'Front-Left Corner Bedroom',
+    floor: 2,
+    dims: "12' 9\" × 11' 10\"",
+    dimsMetric: '3.89 × 3.61 м',
+    area: '151 sq.ft. / 14.0 м²',
+    center: [-21.0, 16.8, 15.0],
+    bounds: { x0: -27.5, x1: -14.5, z0: 8.5, z1: 21.5 },
+    camPos: [-16.0, 16.85, 11.0],
+    camTarget: [-23.5, 15.8, 18.5],
+    photo: 'assets/photos/33-upper-floor.jpg',
+    photoAlt: 'Кутова спальня другого поверху з робочим столом біля вікон',
+    description: 'Кутова спальня над гаражем із кутовим склінням на захід та північ, робочим столом біля вікна і сусідньою ванною та пральнею.'
+  },
+  {
+    id: 'ext-rear',
+    name: 'Східний фасад та Терасований сад',
+    enName: 'Rear Elevation & Terraced Backyard (East)',
+    floor: 0,
+    dims: 'Дворівневий ландшафт + хвойний гай',
+    dimsMetric: 'Підпірні стіни з LED',
+    area: 'Задній двір + Патіо',
+    center: [-2, 6, -42],
+    bounds: { x0: -38, x1: 38, z0: -78, z1: -20.0 },
+    camPos: [-22, 11.8, -55],
+    camTarget: [4, 9.2, -18],
+    photo: 'assets/photos/45-rear-full.jpg',
+    photoAlt: 'Сутінковий вигляд заднього двору, двосвітних вікон вітальні та патіо',
+    photoDay: 'assets/photos/44-rear-patio.jpg',
+    description: 'Панорама зі східного двору: двосвітний вітраж вітальні (8 високих вікон), крите патіо з каміном під консоллю головної спальні, гравійний дренаж і дворівнева підпірна стінка з підсвіткою та вікові ялини й кедри.'
+  }
+];
+
+// Matterport-style clickable floor navigation rings across Yard, Floor 1, Stairs & Floor 2
+export const WAYPOINTS = [
+  // Exterior
+  { x: -16.0, y: -1.1, z: 44.0, floor: 0, label: 'Під’їзна алея' },
+  { x: 9.5, y: -0.55, z: 33.5, floor: 0, label: 'Доріжка до входу' },
+  { x: 11.0, y: 0.05, z: 25.0, floor: 1, label: 'Веранда' },
+  { x: -3.0, y: -0.22, z: -31.0, floor: 0, label: 'Задній газон' },
+  { x: 2.0, y: 2.65, z: -48.0, floor: 0, label: 'Верхня тераса саду' },
+  // Floor 1
+  { x: 10.8, y: 0.05, z: 18.2, floor: 1, label: 'Передпокій' },
+  { x: 20.2, y: 0.05, z: 19.5, floor: 1, label: 'Парадна їдальня' },
+  { x: 3.8, y: 0.05, z: 20.5, floor: 1, label: 'Кабінет' },
+  { x: 8.2, y: 0.05, z: 6.5, floor: 1, label: 'Хол біля сходів' },
+  { x: 3.5, y: 0.05, z: -4.5, floor: 1, label: 'Вітальня (центр)' },
+  { x: -5.5, y: 0.05, z: -10.2, floor: 1, label: 'Біля каміна' },
+  { x: 8.0, y: 0.05, z: -13.0, floor: 1, label: 'Біля панорамних вікон' },
+  { x: 17.2, y: 0.05, z: -2.2, floor: 1, label: 'Шеф-кухня' },
+  { x: 25.8, y: 0.05, z: -9.5, floor: 1, label: 'Кухня (біля плити)' },
+  { x: 27.2, y: 0.05, z: 8.2, floor: 1, label: 'Butler’s Pantry' },
+  { x: 16.5, y: 0.05, z: -18.2, floor: 1, label: 'Вихід на патіо' },
+  { x: 15.5, y: 0.05, z: -27.5, floor: 1, label: 'Крите патіо' },
+  { x: -16.5, y: 0.05, z: -4.5, floor: 1, label: 'Гостьова спальня' },
+  { x: -21.0, y: 0.05, z: 4.8, floor: 1, label: 'Mudroom' },
+  { x: -18.5, y: -0.05, z: 16.5, floor: 1, label: 'Гараж' },
+  // Staircase Mid-Landing
+  { x: -3.8, y: 5.75, z: 8.0, floor: 1, label: 'Міжповерховий майданчик' },
+  // Floor 2
+  { x: 1.5, y: 11.45, z: 2.8, floor: 2, label: 'Скляний міст (центр)' },
+  { x: -8.5, y: 11.45, z: 2.8, floor: 2, label: 'Міст (північ)' },
+  { x: 11.5, y: 11.45, z: -6.5, floor: 2, label: 'Коридор спалень' },
+  { x: 16.5, y: 11.45, z: -23.5, floor: 2, label: 'Головна спальня' },
+  { x: 18.8, y: 11.45, z: -9.2, floor: 2, label: 'Головна спа-ванна' },
+  { x: -17.5, y: 11.45, z: -5.5, floor: 2, label: 'Сімейна кімната' },
+  { x: -19.5, y: 11.45, z: 14.5, floor: 2, label: 'Спальня 4 (кутова)' },
+  { x: -5.5, y: 11.45, z: 15.8, floor: 2, label: 'Спальня 3 (центр)' },
+  { x: 9.5, y: 11.45, z: 15.8, floor: 2, label: 'Спальня 2 (південна)' }
+];
+
+export const GALLERY_ITEMS = [
+  { title: 'Головний фасад (Сутінки)', src: 'assets/photos/01-front-exterior.jpg', tag: 'Фасад' },
+  { title: 'Головний фасад (День)', src: 'assets/photos/02-exterior.jpg', tag: 'Фасад' },
+  { title: 'План 1-го поверху (Matterport)', src: 'assets/floorplans/floor1.png', tag: 'Креслення' },
+  { title: 'План 2-го поверху (Matterport)', src: 'assets/floorplans/floor2.png', tag: 'Креслення' },
+  { title: 'Вхід та скляні сходи з підсвіткою', src: 'assets/photos/06-office-entry.jpg', tag: '1-й поверх' },
+  { title: 'Передпокій → Парадна їдальня', src: 'assets/photos/05-entry.jpg', tag: '1-й поверх' },
+  { title: 'Парадна їдальня та Butler’s Pantry', src: 'assets/photos/12-living-kitchen.jpg', tag: '1-й поверх' },
+  { title: 'Двосвітна вітальня та 3-кільцева люстра', src: 'assets/photos/18-interior.jpg', tag: '1-й поверх' },
+  { title: 'Вітальня, скляний міст та кухня', src: 'assets/photos/09-greatroom-stairs.jpg', tag: '1-й поверх' },
+  { title: 'Камін і горіхові стелажі', src: 'assets/photos/07-living-bridge.jpg', tag: '1-й поверх' },
+  { title: 'Шеф-кухня, вітрина та стіл з грушами', src: 'assets/photos/20-interior.jpg', tag: '1-й поверх' },
+  { title: 'Кухня та вихід на патіо', src: 'assets/photos/22-interior.jpg', tag: '1-й поверх' },
+  { title: 'Крите патіо та вуличний камін', src: 'assets/photos/25-stairs-bridge.jpg', tag: 'Патіо' },
+  { title: 'Гостьова спальня 1-го поверху', src: 'assets/photos/26-primary-bed.jpg', tag: '1-й поверх' },
+  { title: 'Головна спа-ванна (подвійна тумба)', src: 'assets/photos/40-primary-suite.jpg', tag: '2-й поверх' },
+  { title: 'Головна ванна (окремостояча чаша)', src: 'assets/photos/38-upper-bath.jpg', tag: '2-й поверх' },
+  { title: 'Сімейна медіа-кімната 2-го поверху', src: 'assets/photos/35-upper-suite.jpg', tag: '2-й поверх' },
+  { title: 'Головна спальня з видом на хвої', src: 'assets/photos/30-upper.jpg', tag: '2-й поверх' },
+  { title: 'Фасадна спальня 2-го поверху', src: 'assets/photos/28-primary-bath.jpg', tag: '2-й поверх' },
+  { title: 'Східний фасад і задній двір (Сутінки)', src: 'assets/photos/45-rear-full.jpg', tag: 'Фасад' }
+];
