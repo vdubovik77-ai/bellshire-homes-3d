@@ -620,16 +620,21 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
     group: floor1Group, floor: 1, axis: 'x', pos: 8.0, s0: -30.0, s1: -7.5, y0: 0, y1: Y1, thickness: 0.5,
     openings: [{ a: -23.5, b: -20.5, yBot: 0, yTop: 7.4, type: 'door', hinge: 'a', into: -1 }]
   });
-  buildWall({ group: floor1Group, floor: 1, axis: 'z', pos: -7.5, s0: 8.0, s1: 27.2, y0: 0, y1: Y1, thickness: 0.5 });
+  // Continuous Garage & Stairwell West/North End Wall at X = -7.5 from Z = 4.92 to 27.2 (closes stairwell 100% flush — zero passage behind stairs!)
+  buildWall({
+    group: floor1Group, floor: 1, axis: 'z', pos: -7.5, s0: 4.92, s1: 27.2,
+    y0: 0, y1: HEIGHTS.f2Floor, thickness: 0.5,
+    faces: { negX: mats.wallWhite, posX: mats.wallWhite, top: mats.wallWhite }
+  });
   buildWall({ group: floor1Group, floor: 1, axis: 'x', pos: 15.0, s0: -7.5, s1: 6.0, y0: 0, y1: Y1, thickness: 0.45 });
   buildWall({
     group: floor1Group, floor: 1, axis: 'z', pos: 6.0, s0: 15.0, s1: 22.5, y0: 0, y1: Y1, thickness: 0.45,
     openings: [{ a: 16.2, b: 19.4, yBot: 0, yTop: 8.0, type: 'door', hinge: 'a', into: -1 }]
   });
 
-  // Under-Stair Storage + Seamless Stairwell Back Wall at Z = 11.6 (100% behind Flight 2 Z=8.37..11.33 — zero overlap!)
+  // Under-Stair Storage + Seamless Stairwell Back Wall at Z = 11.6 (flush from X = -7.5 to +6.0!)
   buildWall({
-    group: floor1Group, floor: 1, axis: 'x', pos: 11.6, s0: -6.2, s1: 6.0,
+    group: floor1Group, floor: 1, axis: 'x', pos: 11.6, s0: -7.5, s1: 6.0,
     y0: 0, y1: HEIGHTS.f2Floor, thickness: 0.45,
     faces: { negZ: mats.wallWhite, posZ: mats.wallWhite, top: mats.wallWhite }
   });
@@ -637,11 +642,6 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
   buildWall({
     group: floor1Group, floor: 1, axis: 'z', pos: 6.0, s0: 11.6, s1: 15.0, y0: 0, y1: Y1, thickness: 0.42,
     openings: [{ a: 12.0, b: 14.5, yBot: 0, yTop: 7.4, type: 'door', hinge: 'b', into: 1, openAngle: 1.25 }]
-  });
-  buildWall({
-    group: floor1Group, floor: 1, axis: 'z', pos: -6.2, s0: 4.6, s1: 11.6,
-    y0: 0, y1: HEIGHTS.f2Floor, thickness: 0.45,
-    faces: { negX: mats.wallWhite, posX: mats.wallWhite, top: mats.wallWhite }
   });
 
   // Entry -> Dining Portal
@@ -730,7 +730,7 @@ export function buildArchitecturalShell(THREE, mats, colliders, lightTargets, wa
   addFloor2Plate(18.6, 27.5, 11.5, 21.8, mats.bathTile);
 
   addFloor2Plate(-11.5, 9.5, 1.0, 4.5, mats.whiteOakFloor);
-  addFloor2Plate(-11.5, -6.0, 4.5, 11.6, mats.whiteOakFloor);
+  addFloor2Plate(-11.5, -7.5, 4.5, 11.6, mats.whiteOakFloor);
   addFloor2Plate(5.0, 9.5, 4.5, 11.6, mats.whiteOakFloor);
 
   // Dining Room Tray Ceiling + Warm Cove

@@ -261,9 +261,10 @@ export function buildInterior(THREE, mats, floor1Group, floor2Group, colliders, 
   const stairGroup = new THREE.Group();
   f1.add(stairGroup);
 
-  // Solid White Drywall Support Box under Mid-Landing (X = -5.95..-2.15, Z = 4.95..11.25, Y = 0..5.45)
-  box(stairGroup, 3.8, 5.45, 6.3, -4.05, 2.725, 8.1, mats.wallWhite);
-  box(stairGroup, 3.9, 0.46, 0.07, -4.05, 0.23, 4.92, mats.trimWhite, false, true);
+  // Solid White Drywall Support Box under Mid-Landing flush all the way to X = -7.5 Garage wall (photo 06 — zero gap!)
+  box(stairGroup, 5.35, 5.54, 6.44, -4.825, 2.77, 8.16, mats.wallWhite);
+  box(stairGroup, 5.4, 0.48, 0.08, -4.825, 0.24, 4.92, mats.trimWhite, false, true);
+  colliders.push({ x0: -7.5, x1: 3.2, z0: 4.88, z1: 5.2, floor: 1 });
 
   // Flight 1: 9 Single-Board White-Oak Bullnose Treads + Oak Risers + Stepped Drywall Wall + Under-Nosing LEDs!
   const oakStairMat = mats.whiteOakTread || mats.whiteOakFloor;
@@ -309,8 +310,8 @@ export function buildInterior(THREE, mats, floor1Group, floor2Group, colliders, 
   }
   box(stairGroup, 0.16, 0.25, 0.04, -1.2, 1.35, 4.96, mats.trimWhite, false, false);
 
-  // Mid-Landing White-Oak Floor + Oak Sill Edge (Y = 5.7)
-  const midLanding = box(stairGroup, 3.85, 0.16, 6.35, -4.05, 5.62, 8.1, oakStairMat);
+  // Mid-Landing White-Oak Floor + Oak Sill Edge flush to X = -7.5 (Y = 5.7)
+  const midLanding = box(stairGroup, 5.38, 0.16, 6.46, -4.82, 5.62, 8.16, oakStairMat);
   midLanding.userData.walkable = true;
   midLanding.userData.floorTag = 1;
   walkableMeshes.push(midLanding);
@@ -403,7 +404,7 @@ export function buildInterior(THREE, mats, floor1Group, floor2Group, colliders, 
     parent.add(rg);
   }
 
-  buildHorizontalGlassRailing(stairGroup, -5.85, 5.06, -2.15, 5.06, 5.7, railH);
+  buildHorizontalGlassRailing(stairGroup, -7.32, 5.06, -2.15, 5.06, 5.7, railH);
 
   // Sloped Parallelogram Glass Railing for Flight 2 (rises from X=-2.15,Y=5.70 UP to X=5.0,Y=11.40 at Z=8.42)
   const f2Glass = createSlopedGlassPanel(THREE, -2.1, 5.95, 4.95, 11.6, 8.42, railH - 0.32, mats.railingGlass || mats.clearGlass);
@@ -417,11 +418,11 @@ export function buildInterior(THREE, mats, floor1Group, floor2Group, colliders, 
   buildHorizontalGlassRailing(f2, -11.4, 1.08, 9.4, 1.08, HEIGHTS.f2Floor, 3.25);
   colliders.push({ x0: -11.5, x1: 9.5, z0: 0.85, z1: 1.3, floor: 2 });
 
-  // Floor 2 Stairwell Guard Railings
-  buildHorizontalGlassRailing(f2, -5.9, 4.58, 5.0, 4.58, HEIGHTS.f2Floor, 3.22);
-  buildHorizontalGlassRailing(f2, -5.9, 4.58, -5.9, 11.55, HEIGHTS.f2Floor, 3.22);
-  colliders.push({ x0: -6.0, x1: 5.0, z0: 4.35, z1: 4.8, floor: 2 });
-  colliders.push({ x0: -6.15, x1: -5.65, z0: 4.5, z1: 11.7, floor: 2 });
+  // Floor 2 Stairwell Guard Railings (aligned to X = -7.42)
+  buildHorizontalGlassRailing(f2, -7.42, 4.58, 5.0, 4.58, HEIGHTS.f2Floor, 3.22);
+  buildHorizontalGlassRailing(f2, -7.42, 4.58, -7.42, 11.55, HEIGHTS.f2Floor, 3.22);
+  colliders.push({ x0: -7.5, x1: 5.0, z0: 4.35, z1: 4.8, floor: 2 });
+  colliders.push({ x0: -7.65, x1: -7.2, z0: 4.5, z1: 11.7, floor: 2 });
 
   // Real Rectified Large Abstract Gallery Painting + Nest Thermostat + Switch Plate (exact photo 09!)
   box(f1, 0.14, 4.65, 4.15, 12.88, 5.45, 6.2, mats.darkEspressoWood);
@@ -1098,7 +1099,7 @@ export function sampleWalkableFloorY(x, z, currentY) {
     const t = Math.max(0, Math.min(1, (4.6 - x) / 6.8));
     return t * 5.7;
   }
-  if (z >= 4.7 && z <= 11.5 && x >= -6.0 && x <= -2.0 && currentY > 2.2 && currentY < 9.2) {
+  if (z >= 4.7 && z <= 11.6 && x >= -7.5 && x <= -2.0 && currentY > 2.2 && currentY < 9.2) {
     return 5.7;
   }
   if (z >= 8.0 && z <= 11.6 && x >= -2.5 && x <= 5.6 && currentY > 3.2) {
